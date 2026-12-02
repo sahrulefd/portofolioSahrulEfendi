@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" class="overflow-x-hidden dark">
+<html lang="id" class="dark">
 
 <head>
   <meta charset="UTF-8">
@@ -86,9 +86,50 @@
   <link rel="stylesheet" href="hero.css">
   <link rel="stylesheet" href="styles/intro-sequence.css">
   <link rel="stylesheet" href="styles/nexora-blue.css">
+  <link rel="stylesheet" href="styles/scroll-effects.css">
+  <noscript><style>#intro-preloader{display:none!important}</style></noscript>
 </head>
 
 <body class="nexora-page-wrapper selection:bg-blue-600 selection:text-white relative">
+
+  <!-- Cinematic Nexora Blue Preloader & Split Curtain Intro -->
+  <div id="intro-preloader" role="dialog" aria-label="Loading portfolio">
+    <div class="intro-curtain intro-curtain-top"></div>
+    <div class="intro-curtain intro-curtain-bottom"></div>
+    <div class="intro-bg-grid" aria-hidden="true"></div>
+    <div class="intro-bg-orb" aria-hidden="true"></div>
+
+    <div class="intro-stage">
+      <div class="intro-emblem">
+        <div class="intro-ring-outer" aria-hidden="true"></div>
+        <div class="intro-ring-inner" aria-hidden="true"></div>
+        <img src="image/profil.jpg" alt="Sahrul Efendi" class="intro-avatar">
+      </div>
+
+      <span class="intro-kicker">Portfolio Experience</span>
+      <h2 class="intro-brand-title">SAHRUL <span>EFENDI</span></h2>
+      <p id="intro-status-text" class="intro-status-text">Initializing Experience...</p>
+
+      <div class="intro-progress-wrap">
+        <div class="intro-progress-meta">
+          <span class="intro-progress-label">Loading System</span>
+          <span id="intro-counter" class="intro-counter">0%</span>
+        </div>
+        <div class="intro-bar-track">
+          <div id="intro-bar-fill" class="intro-bar-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <button id="intro-skip-btn" type="button" class="intro-skip-btn">
+      Skip Intro <i class="fas fa-forward ml-1"></i>
+    </button>
+  </div>
+
+  <!-- Global Top Scroll Progress Bar -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div id="scroll-progress-fill" class="scroll-progress-fill"></div>
+  </div>
 
 
 
@@ -139,36 +180,37 @@
       </div>
     </div>
   </header>
+  <script src="scripts/intro-preloader.js"></script>
 
   <!-- NEXORA HERO SECTION -->
   <section id="home" class="relative pt-6 pb-12 overflow-hidden">
-    <!-- Giant Typography Display Banner -->
+    <!-- Giant Typography Display Banner (Parallax Split) -->
     <div class="nexora-hero-header-banner">
-      <div class="nexora-banner-text">
+      <div class="nexora-banner-text" data-parallax="-32" data-parallax-x="-48" data-parallax-mode="hero">
         Define Your
         <span class="nexora-text-highlight">SKILLS</span>
       </div>
 
-      <div class="hidden md:block">
+      <div class="hidden md:block" data-parallax="-45" data-parallax-mode="hero">
         <i class="fas fa-asterisk nexora-star-accent"></i>
       </div>
 
-      <div class="nexora-banner-text text-right">
+      <div class="nexora-banner-text text-right" data-parallax="-32" data-parallax-x="48" data-parallax-mode="hero">
         Own Your
         <span class="nexora-text-highlight">FUTURE</span>
       </div>
     </div>
 
     <!-- Main Blue Rounded Card Container -->
-    <div class="nexora-card-wrapper">
+    <div class="nexora-card-wrapper" data-parallax="24" data-parallax-mode="hero">
       <div class="nexora-blue-card">
         <!-- Organic Blobs & Dots Pattern Background -->
-        <div class="nexora-card-blob-1"></div>
-        <div class="nexora-card-blob-2"></div>
+        <div class="nexora-card-blob-1" data-parallax="-55" data-parallax-mode="hero"></div>
+        <div class="nexora-card-blob-2" data-parallax="45" data-parallax-mode="hero"></div>
         <div class="nexora-card-pattern"></div>
 
         <!-- Left Content Inside Card -->
-        <div class="nexora-left-content">
+        <div class="nexora-left-content" data-parallax="-18" data-parallax-mode="hero">
           <div class="nexora-badge-tag">
             <i class="fas fa-code text-xs"></i>
             <span>✦ Web Developer</span>
@@ -197,12 +239,12 @@
         </div>
 
         <!-- Center Central Overlapping Character Image -->
-        <div class="nexora-character-container">
+        <div class="nexora-character-container" data-parallax="-42" data-parallax-mode="hero">
           <img src="image/profil.jpg" alt="Sahrul Efendi - Web Developer" class="nexora-character-img">
         </div>
 
         <!-- Right Content Inside Card -->
-        <div class="nexora-right-content">
+        <div class="nexora-right-content" data-parallax="18" data-parallax-mode="hero">
           <!-- Feature Icons List -->
           <div class="nexora-features-list">
             <div class="nexora-feature-item">
@@ -258,11 +300,12 @@
         </p>
       </div>
 
-      <!-- Main Grid System -->
+      <!-- Main Grid System (Pinned Left Stats + Scrolling Timeline) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
 
-        <!-- Visual Stats Cards (Left) -->
-        <div class="lg:col-span-5 grid grid-cols-2 gap-4 sm:gap-6 reveal">
+        <!-- Visual Stats Cards (Pinned Left Column) -->
+        <div class="lg:col-span-5 about-pinned-col flex flex-col gap-5 reveal">
+          <div class="grid grid-cols-2 gap-4 sm:gap-6">
 
           <div class="glass-panel glow-card p-6 rounded-2xl text-center group flex flex-col items-center">
             <div
@@ -304,6 +347,17 @@
               data-translate="about-stat-github">GitHub Account</p>
           </div>
 
+          </div>
+
+          <div class="glass-panel p-5 rounded-2xl flex items-center justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-600 block mb-1" data-translate="about-focus-badge">Fokus Saat Ini</span>
+              <p class="text-sm font-bold text-slate-800" data-translate="about-focus-text">Fullstack Web &amp; UI/UX Engineering</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200/70 flex items-center justify-center text-blue-600 shrink-0">
+              <i class="fas fa-thumbtack text-sm"></i>
+            </div>
+          </div>
         </div>
 
         <!-- Academic & Career Timeline (Right) -->
@@ -312,13 +366,15 @@
             <i class="fas fa-graduation-cap text-primary"></i> <span data-translate="about-education">Pendidikan</span>
           </h3>
 
-          <div class="relative pl-6 border-l border-white/10 space-y-8 ml-2">
+          <div id="about-timeline" class="about-timeline-track relative pl-7 space-y-8 ml-2">
+            <div class="about-timeline-line-bg" aria-hidden="true"></div>
+            <div id="about-timeline-fill" class="about-timeline-line-fill" aria-hidden="true"></div>
 
             <!-- Timeline Item 1 -->
-            <div class="relative group">
+            <div class="timeline-item relative group">
               <!-- Dot Indicator -->
               <span
-                class="absolute left-[-31px] top-1.5 w-4 h-4 rounded-full bg-primary border-4 border-darkbg group-hover:bg-accent transition-colors duration-300"></span>
+                class="timeline-dot absolute left-[-35px] top-1.5 w-4 h-4 rounded-full bg-primary border-4 border-white"></span>
               <div class="glass-panel glow-card p-5 rounded-xl border border-white/5">
                 <span class="text-xs font-bold text-blue-600 px-2.5 py-1 rounded bg-blue-50 mb-2 inline-block">2023 -
                   Sekarang</span>
@@ -331,10 +387,10 @@
             </div>
 
             <!-- Timeline Item 2 -->
-            <div class="relative group">
+            <div class="timeline-item relative group">
               <!-- Dot Indicator -->
               <span
-                class="absolute left-[-31px] top-1.5 w-4 h-4 rounded-full bg-gray-700 border-4 border-darkbg group-hover:bg-primary transition-colors duration-300"></span>
+                class="timeline-dot absolute left-[-35px] top-1.5 w-4 h-4 rounded-full bg-slate-400 border-4 border-white"></span>
               <div class="glass-panel glow-card p-5 rounded-xl border border-white/5">
                 <span class="text-xs font-bold text-slate-700 px-2.5 py-1 rounded bg-slate-100 mb-2 inline-block">2020 -
                   2023</span>
@@ -347,10 +403,10 @@
             </div>
 
             <!-- Timeline Item 3 -->
-            <div class="relative group">
+            <div class="timeline-item relative group">
               <!-- Dot Indicator -->
               <span
-                class="absolute left-[-31px] top-1.5 w-4 h-4 rounded-full bg-gray-700 border-4 border-darkbg group-hover:bg-primary transition-colors duration-300"></span>
+                class="timeline-dot absolute left-[-35px] top-1.5 w-4 h-4 rounded-full bg-slate-400 border-4 border-white"></span>
               <div class="glass-panel glow-card p-5 rounded-xl border border-white/5">
                 <span class="text-xs font-bold text-slate-700 px-2.5 py-1 rounded bg-slate-100 mb-2 inline-block">2017 -
                   2020</span>
@@ -360,10 +416,10 @@
             </div>
 
             <!-- Timeline Item 4 -->
-            <div class="relative group">
+            <div class="timeline-item relative group">
               <!-- Dot Indicator -->
               <span
-                class="absolute left-[-31px] top-1.5 w-4 h-4 rounded-full bg-gray-700 border-4 border-darkbg group-hover:bg-primary transition-colors duration-300"></span>
+                class="timeline-dot absolute left-[-35px] top-1.5 w-4 h-4 rounded-full bg-slate-400 border-4 border-white"></span>
               <div class="glass-panel glow-card p-5 rounded-xl border border-white/5">
                 <span class="text-xs font-bold text-slate-700 px-2.5 py-1 rounded bg-slate-100 mb-2 inline-block">2011 -
                   2017</span>
@@ -380,308 +436,347 @@
     </div>
   </section>
 
-  <!-- Projects Section -->
-  <section id="projects" class="py-28 px-6 sm:px-8 border-t border-white/5 relative">
-    <div class="max-w-7xl mx-auto">
+  <!-- Projects Section (Pinned Horizontal Scroll Showcase) -->
+  <section id="projects" class="projects-horizontal-section border-t border-slate-200/70 relative">
+    <div id="projects-pin-wrapper" class="horizontal-pin-wrapper">
+      <div id="projects-pinned-stage" class="horizontal-pinned-stage">
 
-      <!-- Section Header -->
-      <div class="text-center max-w-3xl mx-auto mb-20 reveal">
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4" data-translate="projects-title">
-          Featured Projects</h2>
-        <div class="w-16 h-1 bg-gradient-to-r from-primary to-accent mx-auto mb-6 rounded-full"></div>
-        <p class="text-gray-400 text-base sm:text-lg leading-relaxed" data-translate="projects-subtitle">
-          Beberapa proyek terbaik yang memadukan kode bersih dan fungsionalitas spasial.
-        </p>
-      </div>
-
-      <!-- Featured Projects Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
-
-        <!-- Proyek 1: SIMDATAN (Featured Large) -->
-        <div
-          class="lg:col-span-8 glass-panel glow-card rounded-2xl border border-white/10 p-6 sm:p-8 flex flex-col justify-between group reveal">
-          <div class="w-full">
-            <div class="flex justify-between items-center mb-4 flex-wrap gap-2">
+        <!-- Pinned Header & Horizontal Controls -->
+        <div class="max-w-7xl w-full mx-auto px-6 sm:px-8 mb-5">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
               <span
-                class="px-3 py-1 rounded-full bg-green-500/10 border border-green-500/20 text-xs font-bold text-green-400">GIS
-                & Web Application</span>
-              <div class="flex gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-accent" title="Featured"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-green-400" title="Live"></span>
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-[11px] font-extrabold text-blue-600 uppercase tracking-wider mb-3">
+                <i class="fas fa-arrows-left-right text-[10px]"></i>
+                <span data-translate="projects-scroll-hint">Scroll Horizontal Showcase</span>
+              </span>
+              <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight"
+                data-translate="projects-title">Featured Projects</h2>
+              <p class="text-slate-600 text-sm sm:text-base mt-1.5 max-w-xl" data-translate="projects-subtitle">
+                Beberapa proyek terbaik yang memadukan kode bersih dan fungsionalitas spasial.
+              </p>
+            </div>
+
+            <div class="flex items-center gap-4 self-start md:self-end">
+              <div id="hscroll-dots" class="hscroll-dots hidden sm:flex" aria-label="Project indicators"></div>
+              <div class="text-xs font-extrabold tracking-widest text-slate-500 uppercase whitespace-nowrap">
+                <span id="hscroll-current" class="text-blue-600 text-base">01</span> / <span>07</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="hscroll-prev" type="button" aria-label="Previous Project" class="hscroll-nav-btn">
+                  <i class="fas fa-arrow-left text-xs"></i>
+                </button>
+                <button id="hscroll-next" type="button" aria-label="Next Project" class="hscroll-nav-btn">
+                  <i class="fas fa-arrow-right text-xs"></i>
+                </button>
               </div>
             </div>
-
-            <h3
-              class="text-2xl sm:text-3xl font-extrabold text-white mb-3 group-hover:text-accent transition-colors duration-300">
-              SIMDATAN</h3>
-            <p class="text-sm sm:text-base text-gray-400 leading-relaxed mb-6">
-              Portal informasi terpadu Dinas Pertanian untuk koordinasi spasial lahan berbasis peta interaktif
-              (Leaflet), pemantauan kapasitas kelompok tani, serta estimasi data panen daerah secara akurat.
-            </p>
-
-            <!-- Badges -->
-            <div class="flex flex-wrap gap-2 mb-8">
-              <span
-                class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-xs font-bold text-gray-400">Leaflet</span>
-              <span
-                class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-xs font-bold text-gray-400">Laravel</span>
-              <span
-                class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-xs font-bold text-gray-400">Vue.js</span>
-              <span
-                class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-xs font-bold text-gray-400">TailwindCSS</span>
-              <span
-                class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-xs font-bold text-gray-400">PHP</span>
-              <span
-                class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-xs font-bold text-gray-400">MySQL</span>
-            </div>
           </div>
 
-          <!-- Image Zoom Frame -->
-          <div class="h-60 sm:h-72 w-full rounded-xl overflow-hidden border border-white/10 mb-6 relative">
-            <img src="img/simdatan.png" alt="SIMDATAN GIS Screenshot"
-              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-            <div class="absolute inset-0 bg-gradient-to-t from-darkbg/60 to-transparent"></div>
-          </div>
-
-          <div class="flex justify-end gap-3">
-            <a href="https://simdatan.sahrulefendi.my.id" target="_blank"
-              class="btn-primary px-5 py-2.5 rounded-lg text-xs font-bold text-white tracking-wider flex items-center gap-1.5">
-              <i class="fas fa-external-link-alt text-xs"></i> Live Demo
-            </a>
+          <div class="hscroll-progress-rail mt-4">
+            <div id="hscroll-progress-bar" class="hscroll-progress-fill"></div>
           </div>
         </div>
 
-        <!-- Right Side: Secondary Featured Projects -->
-        <div class="lg:col-span-4 flex flex-col gap-8">
+        <!-- Horizontal Track Viewport -->
+        <div id="projects-viewport" class="horizontal-viewport">
+          <div id="projects-track" class="horizontal-track">
 
-          <!-- Proyek 2: Panduan Akademik -->
-          <div
-            class="glass-panel glow-card rounded-2xl border border-white/10 p-6 flex flex-col justify-between group reveal delay-100">
-            <div>
-              <div class="flex justify-between items-center mb-4">
-                <span
-                  class="px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-bold text-blue-400">Mobile
-                  Application</span>
-                <span class="w-2.5 h-2.5 rounded-full bg-purple-500" title="Open Source"></span>
-              </div>
-              <h3 class="text-xl font-extrabold text-white mb-2 group-hover:text-accent transition-colors duration-300">
-                Panduan Akademik</h3>
-              <p class="text-xs sm:text-sm text-gray-400 leading-relaxed mb-6">
-                Aplikasi Android React Native akses jadwal kuliah, informasi dosen, dan telekomunikasi implicit intent.
-              </p>
-
-              <div class="flex flex-wrap gap-2 mb-6">
-                <span
-                  class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] font-bold text-gray-400">React
-                  Native</span>
-                <span
-                  class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] font-bold text-gray-400">JavaScript</span>
-                <span
-                  class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] font-bold text-gray-400">Android</span>
-              </div>
-            </div>
-
-            <div
-              class="h-44 w-full rounded-xl overflow-hidden border border-white/10 mb-4 relative bg-slate-900 flex items-center justify-center p-2">
-              <img src="img/apkPAM.jpeg" alt="Panduan Akademik App"
-                class="h-full object-contain transition-transform duration-700 group-hover:scale-105">
-            </div>
-
-            <div class="flex justify-end">
-              <a href="https://github.com/sahrulefd/AplikasiPanduanAkademikMahasiswa.git" target="_blank"
-                class="btn-secondary px-4 py-2 rounded-lg text-xs font-bold text-gray-300 hover:text-white flex items-center gap-1.5">
-                <i class="fab fa-github"></i> Repository
-              </a>
-            </div>
-          </div>
-
-          <!-- Proyek 3: Portofolio Website -->
-          <div
-            class="glass-panel glow-card rounded-2xl border border-white/10 p-6 flex flex-col justify-between group reveal delay-200">
-            <div>
-              <div class="flex justify-between items-center mb-4">
-                <span
-                  class="px-3 py-1 rounded-full bg-accent/10 border border-accent/20 text-xs font-bold text-accent-400 text-accent">Web
-                  Development</span>
-                <span class="w-2.5 h-2.5 rounded-full bg-green-400" title="Live"></span>
-              </div>
-              <h3 class="text-xl font-extrabold text-white mb-2 group-hover:text-accent transition-colors duration-300">
-                Portofolio Website</h3>
-              <p class="text-xs sm:text-sm text-gray-400 leading-relaxed mb-6">
-                Premium dark-first developer portfolio website featuring glassmorphism and real-time GitHub integration.
-              </p>
-
-              <div class="flex flex-wrap gap-2 mb-6">
-                <span
-                  class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] font-bold text-gray-400">HTML5</span>
-                <span
-                  class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] font-bold text-gray-400">TailwindCSS</span>
-                <span
-                  class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] font-bold text-gray-400">JavaScript</span>
-              </div>
-            </div>
-
-            <div class="h-44 w-full rounded-xl overflow-hidden border border-white/10 mb-4 relative">
-              <img src="img/nexora_preview.png" alt="Portfolio website screenshot"
-                class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
-            </div>
-
-            <div class="flex justify-end">
-              <a href="https://www.sahrulefendi.my.id" target="_blank"
-                class="btn-primary px-4 py-2 rounded-lg text-xs font-bold text-white flex items-center gap-1.5">
-                <i class="fas fa-external-link-alt text-xs"></i> Live Demo
-              </a>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Proyek 4: DTPHKP Pelayanan (Featured Full-Width) -->
-        <div
-          class="lg:col-span-12 glass-panel glow-card rounded-2xl border border-white/10 p-6 sm:p-8 group reveal">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div class="lg:col-span-6 flex flex-col justify-between">
+            <!-- Proyek 1: SIMDATAN -->
+            <article class="hscroll-card is-featured-wide glass-panel glow-card p-6 flex flex-col justify-between group">
               <div>
-                <div class="flex justify-between items-center mb-4 flex-wrap gap-2">
-                  <span
-                    class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-bold text-emerald-500">Web
-                    Application &amp; Public Service</span>
-                  <div class="flex gap-2">
+                <div class="flex justify-between items-center mb-3 flex-wrap gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-black text-blue-600 font-mono">01</span>
+                    <span
+                      class="px-3 py-1 rounded-full bg-green-500/10 border border-green-500/20 text-[11px] font-bold text-green-600">GIS
+                      &amp; Web App</span>
+                  </div>
+                  <div class="flex gap-1.5">
                     <span class="w-2.5 h-2.5 rounded-full bg-accent" title="Featured"></span>
                     <span class="w-2.5 h-2.5 rounded-full bg-green-400" title="Live"></span>
                   </div>
                 </div>
 
-                <h3
-                  class="text-2xl sm:text-3xl font-extrabold text-white mb-3 group-hover:text-accent transition-colors duration-300">
-                  DTPHKP Pelayanan</h3>
-                <p class="text-sm sm:text-base text-gray-400 leading-relaxed mb-6">
-                  Sistem Informasi Pelayanan dan Administrasi resmi Dinas Tanaman Pangan, Hortikultura dan Ketahanan
-                  Pangan Kabupaten Kuantan Singingi untuk pengajuan layanan kelompok tani, alsintan, pupuk bersubsidi,
-                  perizinan, verifikasi tracking permohonan, serta survei SKM secara online.
+                <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">
+                  SIMDATAN</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4 line-clamp-3">
+                  Portal informasi terpadu Dinas Pertanian untuk koordinasi spasial lahan berbasis peta interaktif
+                  (Leaflet), pemantauan kelompok tani, dan estimasi data panen daerah.
                 </p>
 
-                <!-- Badges -->
-                <div class="flex flex-wrap gap-2 mb-6">
-                  <span
-                    class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-xs font-bold text-gray-400">React</span>
-                  <span
-                    class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-xs font-bold text-gray-400">Vite</span>
-                  <span
-                    class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-xs font-bold text-gray-400">React
-                    Router</span>
-                  <span
-                    class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-xs font-bold text-gray-400">TailwindCSS</span>
-                  <span
-                    class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-xs font-bold text-gray-400">Axios</span>
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">Leaflet</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">Laravel</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">Vue.js</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">TailwindCSS</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">MySQL</span>
                 </div>
               </div>
 
-              <div class="flex justify-start gap-3">
-                <a href="https://proyekkpdtphkp.vercel.app/" target="_blank"
-                  class="btn-primary px-5 py-2.5 rounded-lg text-xs font-bold text-white tracking-wider flex items-center gap-1.5">
-                  <i class="fas fa-external-link-alt text-xs"></i> Live Demo
-                </a>
+              <div>
+                <div class="parallax-img-wrap h-36 sm:h-40 w-full rounded-xl overflow-hidden border border-slate-200 mb-4 relative">
+                  <img src="img/simdatan.png" alt="SIMDATAN GIS Screenshot"
+                    class="parallax-img w-full h-full object-cover">
+                </div>
+                <div class="flex justify-end">
+                  <a href="https://simdatan.sahrulefendi.my.id" target="_blank"
+                    class="btn-primary px-4 py-2 rounded-lg text-xs font-bold text-white tracking-wider flex items-center gap-1.5">
+                    <i class="fas fa-external-link-alt text-xs"></i> Live Demo
+                  </a>
+                </div>
               </div>
-            </div>
+            </article>
 
-            <!-- Image Zoom Frame -->
-            <div class="lg:col-span-6 h-60 sm:h-72 w-full rounded-xl overflow-hidden border border-white/10 relative">
-              <img src="img/dtphkp.png" alt="DTPHKP Pelayanan Kuantan Singingi Screenshot"
-                class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
-              <div class="absolute inset-0 bg-gradient-to-t from-darkbg/40 to-transparent"></div>
-            </div>
+            <!-- Proyek 2: DTPHKP Pelayanan -->
+            <article class="hscroll-card is-featured-wide glass-panel glow-card p-6 flex flex-col justify-between group">
+              <div>
+                <div class="flex justify-between items-center mb-3 flex-wrap gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-black text-blue-600 font-mono">02</span>
+                    <span
+                      class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[11px] font-bold text-emerald-600">Public
+                      Service Portal</span>
+                  </div>
+                  <div class="flex gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-accent" title="Featured"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-green-400" title="Live"></span>
+                  </div>
+                </div>
+
+                <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">
+                  DTPHKP Pelayanan</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4 line-clamp-3">
+                  Sistem Informasi Pelayanan dan Administrasi resmi Dinas Tanaman Pangan, Hortikultura dan Ketahanan
+                  Pangan Kabupaten Kuantan Singingi untuk pengajuan layanan online &amp; tracking permohonan.
+                </p>
+
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">React</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">Vite</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">React Router</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">TailwindCSS</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">Axios</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="parallax-img-wrap h-36 sm:h-40 w-full rounded-xl overflow-hidden border border-slate-200 mb-4 relative">
+                  <img src="img/dtphkp.png" alt="DTPHKP Pelayanan Kuantan Singingi Screenshot"
+                    class="parallax-img w-full h-full object-cover object-top">
+                </div>
+                <div class="flex justify-end">
+                  <a href="https://proyekkpdtphkp.vercel.app/" target="_blank"
+                    class="btn-primary px-4 py-2 rounded-lg text-xs font-bold text-white tracking-wider flex items-center gap-1.5">
+                    <i class="fas fa-external-link-alt text-xs"></i> Live Demo
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Proyek 3: Panduan Akademik -->
+            <article class="hscroll-card glass-panel glow-card p-6 flex flex-col justify-between group">
+              <div>
+                <div class="flex justify-between items-center mb-3 flex-wrap gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-black text-blue-600 font-mono">03</span>
+                    <span
+                      class="px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-[11px] font-bold text-blue-600">Mobile
+                      App</span>
+                  </div>
+                  <span class="w-2.5 h-2.5 rounded-full bg-purple-500" title="Open Source"></span>
+                </div>
+
+                <h3 class="text-xl font-extrabold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">
+                  Panduan Akademik</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4 line-clamp-3">
+                  Aplikasi Android React Native akses jadwal kuliah, informasi dosen, dan telekomunikasi implicit intent.
+                </p>
+
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">React Native</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">JavaScript</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">Android</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="parallax-img-wrap h-36 sm:h-40 w-full rounded-xl overflow-hidden border border-slate-200 mb-4 relative bg-slate-900 flex items-center justify-center p-2">
+                  <img src="img/apkPAM.jpeg" alt="Panduan Akademik App"
+                    class="parallax-img h-full object-contain">
+                </div>
+                <div class="flex justify-end">
+                  <a href="https://github.com/sahrulefd/AplikasiPanduanAkademikMahasiswa.git" target="_blank"
+                    class="btn-secondary px-4 py-2 rounded-lg text-xs font-bold text-slate-800 hover:text-blue-600 flex items-center gap-1.5">
+                    <i class="fab fa-github"></i> Repository
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Proyek 4: Portofolio Website -->
+            <article class="hscroll-card glass-panel glow-card p-6 flex flex-col justify-between group">
+              <div>
+                <div class="flex justify-between items-center mb-3 flex-wrap gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-black text-blue-600 font-mono">04</span>
+                    <span
+                      class="px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-[11px] font-bold text-sky-600">Web
+                      Development</span>
+                  </div>
+                  <span class="w-2.5 h-2.5 rounded-full bg-green-400" title="Live"></span>
+                </div>
+
+                <h3 class="text-xl font-extrabold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">
+                  Portofolio Website</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4 line-clamp-3">
+                  Website portofolio modern dengan desain Nexora Blue, scroll parallax, pinned section, dan integrasi GitHub API.
+                </p>
+
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">HTML5</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">TailwindCSS</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">JavaScript</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="parallax-img-wrap h-36 sm:h-40 w-full rounded-xl overflow-hidden border border-slate-200 mb-4 relative">
+                  <img src="img/nexora_preview.png" alt="Portfolio website screenshot"
+                    class="parallax-img w-full h-full object-cover object-top">
+                </div>
+                <div class="flex justify-end">
+                  <a href="https://www.sahrulefendi.my.id" target="_blank"
+                    class="btn-primary px-4 py-2 rounded-lg text-xs font-bold text-white flex items-center gap-1.5">
+                    <i class="fas fa-external-link-alt text-xs"></i> Live Demo
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Proyek 5: Laravel CRUD & Dashboard -->
+            <article class="hscroll-card glass-panel glow-card p-6 flex flex-col justify-between group">
+              <div>
+                <div class="flex justify-between items-center mb-3 flex-wrap gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-black text-blue-600 font-mono">05</span>
+                    <span
+                      class="px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-[11px] font-bold text-purple-600">Laravel
+                      MVC</span>
+                  </div>
+                  <span class="px-2 py-0.5 rounded bg-purple-50 border border-purple-200 text-[10px] font-semibold text-purple-600">Open Source</span>
+                </div>
+
+                <h3 class="text-xl font-extrabold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">
+                  Laravel CRUD &amp; Dashboard</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4 line-clamp-3">
+                  Panel sistem informasi terintegrasi dengan chart grafik, manajemen role user (RBAC), dan ekspor data PDF/Excel.
+                </p>
+
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">PHP</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">Laravel</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">MySQL</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="h-36 sm:h-40 w-full rounded-xl border border-blue-100 mb-4 bg-gradient-to-br from-blue-600 via-indigo-600 to-slate-900 flex flex-col items-center justify-center p-6 text-white relative overflow-hidden">
+                  <i class="fab fa-laravel text-5xl mb-3 opacity-90"></i>
+                  <span class="text-xs font-bold tracking-widest uppercase opacity-80">MVC Architecture &amp; RBAC</span>
+                </div>
+                <div class="flex justify-end">
+                  <a href="https://github.com/sahrulefd" target="_blank"
+                    class="btn-secondary px-4 py-2 rounded-lg text-xs font-bold text-slate-800 hover:text-blue-600 flex items-center gap-1.5">
+                    <i class="fab fa-github"></i> GitHub
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Proyek 6: UI/UX Design Concept -->
+            <article class="hscroll-card glass-panel glow-card p-6 flex flex-col justify-between group">
+              <div>
+                <div class="flex justify-between items-center mb-3 flex-wrap gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-black text-blue-600 font-mono">06</span>
+                    <span
+                      class="px-3 py-1 rounded-full bg-pink-500/10 border border-pink-500/20 text-[11px] font-bold text-pink-600">Figma
+                      Prototyping</span>
+                  </div>
+                  <span class="px-2 py-0.5 rounded bg-blue-50 border border-blue-200 text-[10px] font-semibold text-blue-600">Featured</span>
+                </div>
+
+                <h3 class="text-xl font-extrabold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">
+                  UI/UX Design Concept</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4 line-clamp-3">
+                  Kumpulan rancangan wireframe high-fidelity, dashboard UI minimalis, dan implementasi component-variant di Figma.
+                </p>
+
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">Figma</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">Design System</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">Prototype</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="h-36 sm:h-40 w-full rounded-xl border border-blue-100 mb-4 bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-800 flex flex-col items-center justify-center p-6 text-white relative overflow-hidden">
+                  <i class="fab fa-figma text-5xl mb-3 opacity-90"></i>
+                  <span class="text-xs font-bold tracking-widest uppercase opacity-80">Interactive Wireframes</span>
+                </div>
+                <div class="flex justify-end">
+                  <a href="https://www.linkedin.com/in/sahrul-efendi-3813533bb" target="_blank"
+                    class="btn-secondary px-4 py-2 rounded-lg text-xs font-bold text-slate-800 hover:text-blue-600 flex items-center gap-1.5">
+                    <i class="fab fa-linkedin text-xs"></i> LinkedIn
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Proyek 7: Cisco LAN Topology -->
+            <article class="hscroll-card glass-panel glow-card p-6 flex flex-col justify-between group">
+              <div>
+                <div class="flex justify-between items-center mb-3 flex-wrap gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-black text-blue-600 font-mono">07</span>
+                    <span
+                      class="px-3 py-1 rounded-full bg-green-500/10 border border-green-500/20 text-[11px] font-bold text-green-600">Networking</span>
+                  </div>
+                  <span class="px-2 py-0.5 rounded bg-green-50 border border-green-200 text-[10px] font-semibold text-green-600">Live Simulation</span>
+                </div>
+
+                <h3 class="text-xl font-extrabold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">
+                  Cisco LAN Topology</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4 line-clamp-3">
+                  Konfigurasi routing dinamis OSPF, VLAN segmentation, DHCP Relay, ACL Security, dan firewall dalam lab jaringan Cisco.
+                </p>
+
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">Packet Tracer</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">OSPF</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">VLAN</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="h-36 sm:h-40 w-full rounded-xl border border-blue-100 mb-4 bg-gradient-to-br from-slate-800 via-blue-900 to-cyan-700 flex flex-col items-center justify-center p-6 text-white relative overflow-hidden">
+                  <i class="fas fa-network-wired text-5xl mb-3 opacity-90"></i>
+                  <span class="text-xs font-bold tracking-widest uppercase opacity-80">OSPF &amp; VLAN Security</span>
+                </div>
+                <div class="flex justify-end">
+                  <a href="https://wa.me/6285833107599" target="_blank"
+                    class="btn-secondary px-4 py-2 rounded-lg text-xs font-bold text-slate-800 hover:text-blue-600 flex items-center gap-1.5">
+                    <i class="fas fa-phone text-xs"></i> Contact
+                  </a>
+                </div>
+              </div>
+            </article>
+
           </div>
         </div>
 
       </div>
-
-      <!-- More Projects / Secondary Grid -->
-      <div class="reveal">
-        <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-8 flex items-center gap-2"
-          data-translate="projects-more-title">Proyek Lainnya</h3>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-          <!-- Extra Card 1 -->
-          <div class="glass-panel p-6 rounded-2xl border border-white/5 flex flex-col justify-between group">
-            <div>
-              <div class="flex justify-between items-center mb-4">
-                <span class="text-xs font-bold text-gray-500 uppercase tracking-wide">Laravel MVC</span>
-                <span
-                  class="px-2 py-0.5 rounded bg-purple-500/10 border border-purple-500/20 text-[10px] font-semibold text-purple-400">Open
-                  Source</span>
-              </div>
-              <h4
-                class="text-base sm:text-lg font-bold text-white mb-2 group-hover:text-accent transition-colors duration-300">
-                Laravel CRUD & Dashboard</h4>
-              <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
-                Panel sistem informasi terintegrasi dengan chart grafik, manajemen role user (RBAC), eksport data
-                PDF/Excel.
-              </p>
-            </div>
-            <div class="flex items-center justify-between mt-6">
-              <span class="text-xs font-semibold text-gray-500">PHP, Laravel, MySQL</span>
-              <a href="https://github.com/sahrulefd" target="_blank"
-                class="text-accent hover:text-white text-xs font-bold flex items-center gap-1.5">
-                GitHub <i class="fab fa-github"></i>
-              </a>
-            </div>
-          </div>
-
-          <!-- Extra Card 2 -->
-          <div class="glass-panel p-6 rounded-2xl border border-white/5 flex flex-col justify-between group">
-            <div>
-              <div class="flex justify-between items-center mb-4">
-                <span class="text-xs font-bold text-gray-500 uppercase tracking-wide">Figma Prototyping</span>
-                <span
-                  class="px-2 py-0.5 rounded bg-accent/10 border border-accent/20 text-[10px] font-semibold text-accent">Featured</span>
-              </div>
-              <h4
-                class="text-base sm:text-lg font-bold text-white mb-2 group-hover:text-accent transition-colors duration-300">
-                UI/UX Design Concept</h4>
-              <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
-                Kumpulan rancangan wireframe high-fidelity, dashboard UI minimalis, dan implementasi component-variant
-                di Figma.
-              </p>
-            </div>
-            <div class="flex items-center justify-between mt-6">
-              <span class="text-xs font-semibold text-gray-500">Figma, Prototype</span>
-              <a href="https://www.linkedin.com/in/sahrul-efendi-3813533bb" target="_blank"
-                class="text-accent hover:text-white text-xs font-bold flex items-center gap-1.5">
-                LinkedIn <i class="fab fa-linkedin text-xs"></i>
-              </a>
-            </div>
-          </div>
-
-          <!-- Extra Card 3 -->
-          <div class="glass-panel p-6 rounded-2xl border border-white/5 flex flex-col justify-between group">
-            <div>
-              <div class="flex justify-between items-center mb-4">
-                <span class="text-xs font-bold text-gray-500 uppercase tracking-wide">Computer Networking</span>
-                <span
-                  class="px-2 py-0.5 rounded bg-green-500/10 border border-green-500/20 text-[10px] font-semibold text-green-400">Live
-                  Simulation</span>
-              </div>
-              <h4
-                class="text-base sm:text-lg font-bold text-white mb-2 group-hover:text-accent transition-colors duration-300">
-                Cisco LAN Topology</h4>
-              <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
-                Konfigurasi routing dinamis OSPF, VLAN segmentation, DHCP Relay, ACL Security, dan firewall dalam lab
-                jaringan Cisco.
-              </p>
-            </div>
-            <div class="flex items-center justify-between mt-6">
-              <span class="text-xs font-semibold text-gray-500">Cisco Packet Tracer</span>
-              <a href="https://wa.me/6285833107599"
-                class="text-accent hover:text-white text-xs font-bold flex items-center gap-1.5">
-                Contact <i class="fas fa-phone text-xs"></i>
-              </a>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
     </div>
   </section>
 
@@ -699,11 +794,11 @@
         </p>
       </div>
 
-      <!-- Skills Folders Grid -->
+      <!-- Skills Folders Grid (Staggered Scroll Parallax) -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 reveal">
 
         <!-- Frontend Folder -->
-        <div class="glass-panel p-6 rounded-2xl border border-white/5 flex flex-col justify-between">
+        <div class="glass-panel p-6 rounded-2xl border border-white/5 flex flex-col justify-between" data-parallax="-22" data-parallax-desktop-only>
           <div>
             <h3 class="text-lg font-extrabold text-white mb-6 flex items-center gap-3 border-b border-white/5 pb-3">
               <i class="fas fa-laptop-code text-primary text-xl"></i> Frontend
@@ -764,7 +859,7 @@
         </div>
 
         <!-- Backend & Databases Folder -->
-        <div class="glass-panel p-6 rounded-2xl border border-white/5 flex flex-col justify-between">
+        <div class="glass-panel p-6 rounded-2xl border border-white/5 flex flex-col justify-between" data-parallax="16" data-parallax-desktop-only>
           <div>
             <h3 class="text-lg font-extrabold text-white mb-6 flex items-center gap-3 border-b border-white/5 pb-3">
               <i class="fas fa-server text-accent text-xl"></i> Backend & Database
@@ -815,7 +910,7 @@
         </div>
 
         <!-- Tools & Network Folder -->
-        <div class="glass-panel p-6 rounded-2xl border border-white/5 flex flex-col justify-between">
+        <div class="glass-panel p-6 rounded-2xl border border-white/5 flex flex-col justify-between" data-parallax="-22" data-parallax-desktop-only>
           <div>
             <h3 class="text-lg font-extrabold text-white mb-6 flex items-center gap-3 border-b border-white/5 pb-3">
               <i class="fas fa-network-wired text-secondary text-xl"></i> Networking & Tools
@@ -1661,6 +1756,9 @@
         "about-stat-learning": "Tahun Belajar",
         "about-stat-github": "Akun GitHub",
         "about-education": "Pendidikan",
+        "about-focus-badge": "Fokus Saat Ini",
+        "about-focus-text": "Fullstack Web & UI/UX Engineering",
+        "projects-scroll-hint": "Scroll Horizontal Showcase",
         "projects-title": "Featured Projects",
         "projects-subtitle": "Beberapa proyek terbaik yang telah saya selesaikan.",
         "projects-more-title": "Proyek Lainnya",
@@ -1699,6 +1797,9 @@
         "about-stat-learning": "Years Learning",
         "about-stat-github": "GitHub Profile",
         "about-education": "Education",
+        "about-focus-badge": "Current Focus",
+        "about-focus-text": "Fullstack Web & UI/UX Engineering",
+        "projects-scroll-hint": "Horizontal Scroll Showcase",
         "projects-title": "Featured Projects",
         "projects-subtitle": "Some of the best projects I have built.",
         "projects-more-title": "More Projects",
@@ -2113,6 +2214,9 @@
   </script>
   
 
+
+  <!-- Scroll Choreography (Parallax, Pinned Sections & Horizontal Scroll) -->
+  <script src="scripts/scroll-effects.js"></script>
 
   <!-- ES6 Module for Premium Hero Canvas -->
   <script type="module" src="hero.js"></script>

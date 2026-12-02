@@ -1,0 +1,311 @@
+/* ==========================================================================
+   SCROLL CHOREOGRAPHY: PARALLAX, PINNED SECTIONS & HORIZONTAL SCROLL
+   ========================================================================== */
+
+/* Preserve sticky positioning by using clip instead of hidden on ancestors */
+html,
+body.nexora-page-wrapper {
+  overflow-x: clip !important;
+}
+
+#about,
+#skills,
+#certificates,
+#github,
+#contact {
+  scroll-margin-top: var(--header-h, 76px);
+}
+
+#projects {
+  scroll-margin-top: var(--header-h, 76px);
+}
+
+/* Top Global Scroll Progress Bar */
+.scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 120;
+  background: rgba(37, 99, 235, 0.08);
+  pointer-events: none;
+}
+
+.scroll-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #2563eb 0%, #38bdf8 55%, #60a5fa 100%);
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.45);
+  transition: width 0.06s linear;
+  will-change: width;
+}
+
+/* Smooth GPU-composited Parallax Targets */
+[data-parallax],
+[data-parallax-x],
+.parallax-img {
+  will-change: transform;
+}
+
+.parallax-img-wrap {
+  overflow: hidden;
+}
+
+.parallax-img {
+  transform: scale(1.08);
+  transition: transform 0.12s ease-out;
+}
+
+/* ==========================================================================
+   PINNED ABOUT SECTION & TIMELINE PROGRESS
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .about-pinned-col {
+    position: sticky;
+    top: calc(var(--header-h, 80px) + 1.5rem);
+    align-self: start;
+  }
+}
+
+.about-timeline-track {
+  position: relative;
+}
+
+.about-timeline-line-bg {
+  position: absolute;
+  left: 0;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  background: #e2e8f0;
+  border-radius: 999px;
+}
+
+.about-timeline-line-fill {
+  position: absolute;
+  left: 0;
+  top: 0.5rem;
+  width: 2px;
+  height: 0%;
+  background: linear-gradient(180deg, #2563eb 0%, #38bdf8 100%);
+  border-radius: 999px;
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.35);
+  transition: height 0.12s ease-out;
+}
+
+.timeline-dot {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+.timeline-item.is-active .timeline-dot {
+  background-color: #2563eb !important;
+  transform: scale(1.25);
+  box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.18);
+}
+
+.timeline-item.is-active .glass-panel {
+  border-color: rgba(37, 99, 235, 0.4) !important;
+  box-shadow: 0 16px 38px rgba(37, 99, 235, 0.12) !important;
+}
+
+/* ==========================================================================
+   PINNED HORIZONTAL SCROLL PROJECTS SHOWCASE
+   ========================================================================== */
+#projects.projects-horizontal-section {
+  max-width: 100% !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+.horizontal-pin-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.horizontal-pinned-stage {
+  position: sticky;
+  top: var(--header-h, 76px);
+  height: calc(100vh - var(--header-h, 76px));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0.75rem 0;
+}
+
+.horizontal-viewport {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.horizontal-track {
+  display: flex;
+  align-items: stretch;
+  gap: 1.75rem;
+  width: max-content;
+  padding-left: max(1.5rem, calc((100vw - 1240px) / 2 + 1.5rem));
+  padding-right: max(1.5rem, calc((100vw - 1240px) / 2 + 1.5rem));
+  padding-top: 0.75rem;
+  padding-bottom: 1.25rem;
+  will-change: transform;
+}
+
+.hscroll-card {
+  width: clamp(310px, 34vw, 440px);
+  flex-shrink: 0;
+  border-radius: 1.5rem;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+.hscroll-card.is-featured-wide {
+  width: clamp(330px, 40vw, 520px);
+}
+
+.hscroll-card.is-active-card {
+  border-color: rgba(37, 99, 235, 0.38) !important;
+  box-shadow: 0 22px 48px rgba(37, 99, 235, 0.14) !important;
+}
+
+/* Progress Rail & Nav Buttons */
+.hscroll-progress-rail {
+  width: 100%;
+  height: 4px;
+  background: rgba(15, 23, 42, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.hscroll-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #2563eb 0%, #38bdf8 100%);
+  border-radius: 999px;
+  will-change: width;
+}
+
+.hscroll-nav-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 1px solid rgba(37, 99, 235, 0.22);
+  color: #1e293b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+.hscroll-nav-btn:hover:not(:disabled) {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+}
+
+.hscroll-nav-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.hscroll-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.hscroll-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.hscroll-dot.is-active {
+  width: 24px;
+  background: #2563eb;
+}
+
+/* Mobile / Tablet Fallback: Swipeable Horizontal Snap Carousel */
+@media (max-width: 767px) {
+  .horizontal-pin-wrapper {
+    height: auto !important;
+  }
+
+  .horizontal-pinned-stage {
+    position: relative;
+    top: 0;
+    height: auto;
+    min-height: 0;
+    padding: 3.5rem 0;
+  }
+
+  .horizontal-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .horizontal-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .horizontal-track {
+    transform: none !important;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .hscroll-card,
+  .hscroll-card.is-featured-wide {
+    width: 84vw;
+    max-width: 360px;
+    scroll-snap-align: center;
+  }
+}
+
+/* Respect Reduced Motion Accessibility Preference */
+@media (prefers-reduced-motion: reduce) {
+  .horizontal-pin-wrapper {
+    height: auto !important;
+  }
+
+  .horizontal-pinned-stage {
+    position: relative;
+    top: 0;
+    height: auto;
+    min-height: 0;
+    padding: 3.5rem 0;
+  }
+
+  .horizontal-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .horizontal-track {
+    transform: none !important;
+  }
+
+  [data-parallax],
+  [data-parallax-x],
+  .parallax-img {
+    transform: none !important;
+  }
+}

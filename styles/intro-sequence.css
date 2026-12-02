@@ -164,3 +164,308 @@ header.intro-hidden {
     padding: 0.4rem 1rem;
   }
 }
+
+/* ==========================================================================
+   NEXORA BLUE CINEMATIC PRELOADER & CURTAIN ENTRANCE
+   ========================================================================== */
+body.intro-locked {
+  overflow: hidden !important;
+}
+
+#intro-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: all;
+}
+
+#intro-preloader.is-done {
+  pointer-events: none;
+}
+
+/* Dual Split Curtains */
+.intro-curtain {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50.5%;
+  background: radial-gradient(circle at 50% 50%, #0b1630 0%, #030712 85%);
+  transition: transform 0.95s cubic-bezier(0.77, 0, 0.175, 1);
+  will-change: transform;
+  z-index: 1;
+}
+
+.intro-curtain-top {
+  top: 0;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+.intro-curtain-bottom {
+  bottom: 0;
+  border-top: 1px solid rgba(37, 99, 235, 0.25);
+}
+
+#intro-preloader.is-revealing .intro-curtain-top {
+  transform: translate3d(0, -102%, 0);
+}
+
+#intro-preloader.is-revealing .intro-curtain-bottom {
+  transform: translate3d(0, 102%, 0);
+}
+
+/* Subtle Grid & Ambient Blue Glow inside Preloader */
+.intro-bg-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background-size: 42px 42px;
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+  mask-image: radial-gradient(circle at 50% 50%, black 25%, transparent 75%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, black 25%, transparent 75%);
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+.intro-bg-orb {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.35) 0%, rgba(56, 189, 248, 0.1) 45%, transparent 72%);
+  filter: blur(45px);
+  z-index: 2;
+  pointer-events: none;
+  animation: introOrbPulse 3.5s ease-in-out infinite;
+  transition: opacity 0.45s ease, transform 0.6s ease;
+}
+
+#intro-preloader.is-revealing .intro-bg-grid,
+#intro-preloader.is-revealing .intro-bg-orb {
+  opacity: 0;
+  transform: scale(1.15);
+}
+
+@keyframes introOrbPulse {
+  0%, 100% { transform: scale(0.95); opacity: 0.75; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+/* Center Stage Content */
+.intro-stage {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 1.5rem;
+  transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#intro-preloader.is-revealing .intro-stage {
+  opacity: 0;
+  transform: translate3d(0, -18px, 0) scale(0.96);
+}
+
+/* Orbital Avatar Ring */
+.intro-emblem {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  animation: introPopIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.intro-ring-outer {
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  border-top-color: #38bdf8;
+  border-right-color: #2563eb;
+  animation: introSpin 1.8s linear infinite;
+}
+
+.intro-ring-inner {
+  position: absolute;
+  inset: 2px;
+  border-radius: 999px;
+  border: 1.5px dashed rgba(96, 165, 250, 0.45);
+  animation: introSpinReverse 6s linear infinite;
+}
+
+.intro-avatar {
+  width: 78px;
+  height: 78px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 30px rgba(37, 99, 235, 0.55);
+}
+
+@keyframes introSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes introSpinReverse {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes introPopIn {
+  0% { opacity: 0; transform: scale(0.7); filter: blur(8px); }
+  100% { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+
+/* Kinetic Typography */
+.intro-kicker {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #38bdf8;
+  margin-bottom: 0.5rem;
+  animation: introFadeUp 0.7s 0.12s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.intro-brand-title {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: clamp(1.75rem, 4.5vw, 3rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  line-height: 1.05;
+  margin-bottom: 0.5rem;
+  animation: introFadeUp 0.75s 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.intro-brand-title span {
+  background: linear-gradient(135deg, #60a5fa 0%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.intro-status-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(203, 213, 225, 0.72);
+  min-height: 1.1rem;
+  margin-bottom: 1.5rem;
+  animation: introFadeUp 0.75s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes introFadeUp {
+  0% { opacity: 0; transform: translate3d(0, 18px, 0); filter: blur(6px); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+}
+
+/* Counter & Progress Track */
+.intro-progress-wrap {
+  width: min(290px, 76vw);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  animation: introFadeUp 0.75s 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.intro-progress-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.intro-progress-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.8);
+}
+
+.intro-counter {
+  font-size: 1.35rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ffffff 0%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.intro-bar-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  position: relative;
+}
+
+.intro-bar-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563eb 0%, #38bdf8 60%, #93c5fd 100%);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.7);
+}
+
+/* Skip Button positioned above curtains */
+#intro-preloader .intro-skip-btn {
+  z-index: 10;
+  color: rgba(226, 232, 240, 0.75);
+  border-color: rgba(148, 163, 184, 0.25);
+}
+
+#intro-preloader.is-revealing .intro-skip-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Hero Stagger Entrance Right After Curtain Parts */
+body.intro-locked #home .nexora-hero-header-banner,
+body.intro-locked #home .nexora-card-wrapper {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0) scale(0.985);
+}
+
+body.intro-revealed #home .nexora-hero-header-banner {
+  animation: heroBannerReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+body.intro-revealed #home .nexora-card-wrapper {
+  animation: heroCardReveal 0.95s 0.12s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes heroBannerReveal {
+  0% { opacity: 0; transform: translate3d(0, 28px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes heroCardReveal {
+  0% { opacity: 0; transform: translate3d(0, 36px, 0) scale(0.98); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #intro-preloader {
+    display: none !important;
+  }
+
+  body.intro-locked #home .nexora-hero-header-banner,
+  body.intro-locked #home .nexora-card-wrapper {
+    opacity: 1;
+    transform: none;
+  }
+}
