@@ -109,37 +109,18 @@
           </div>
 
           <div class="petanque-stage">
-            <div id="petanque-court" class="petanque-court" aria-hidden="true">
-              <div class="court-ring"></div>
-              <div class="court-line"></div>
-              <div class="boka-ball"></div>
-
-              <!-- Bola petanque 1 -->
-              <div class="boule-wrap boule-wrap-1">
-                <svg class="boule-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="32" cy="32" r="29" fill="#D2D6D0" stroke="#000000" stroke-width="3" />
-                  <path d="M12 20C24 27 40 27 52 20" stroke="#000000" stroke-width="2.5" stroke-linecap="round" />
-                  <path d="M8 32C22 39 42 39 56 32" stroke="#000000" stroke-width="2.5" stroke-linecap="round" />
-                  <path d="M12 44C24 50 40 50 52 44" stroke="#000000" stroke-width="2.5" stroke-linecap="round" />
-                  <circle cx="22" cy="18" r="3" fill="#FFFFFF" />
-                </svg>
-              </div>
-
-              <!-- Bola petanque 2 -->
-              <div class="boule-wrap boule-wrap-2">
-                <svg class="boule-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="32" cy="32" r="29" fill="#B4BAB3" stroke="#000000" stroke-width="3" />
-                  <path d="M15 16C18 32 18 32 15 48" stroke="#000000" stroke-width="2.5" stroke-linecap="round" />
-                  <path d="M32 7C35 28 35 36 32 57" stroke="#000000" stroke-width="2.5" stroke-linecap="round" />
-                  <path d="M49 16C46 32 46 32 49 48" stroke="#000000" stroke-width="2.5" stroke-linecap="round" />
-                  <circle cx="22" cy="18" r="3" fill="#FFFFFF" />
-                </svg>
-              </div>
+            <div class="petanque-video-wrap">
+              <video id="petanque-video" class="petanque-video" width="720" height="1280"
+                controls muted loop playsinline preload="metadata"
+                aria-label="Cuplikan aksi Sahrul Efendi bertanding petanque dan podium kejuaraan 2025">
+                <source src="video/lv_7557365699988049213_20251219010228.mp4" type="video/mp4">
+                Browser kamu tidak mendukung pemutaran video HTML5.
+              </video>
             </div>
 
             <div class="petanque-meta">
-              <p class="petanque-caption">Dua bola petanque mendekati boka oranye: presisi kode dan lemparan.</p>
-              <button id="replay-petanque" type="button" class="replay-btn">Putar ulang</button>
+              <p class="petanque-caption">Cuplikan aksi lapangan dan podium petanque 2025.</p>
+              <button id="toggle-petanque-video" type="button" class="replay-btn" aria-pressed="false">Putar</button>
             </div>
           </div>
         </div>

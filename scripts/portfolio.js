@@ -27,14 +27,35 @@
     });
   }
 
-  // Petanque animation replay
-  const replayBtn = document.getElementById('replay-petanque');
-  const petanqueCourt = document.getElementById('petanque-court');
-  if (replayBtn && petanqueCourt) {
-    replayBtn.addEventListener('click', () => {
-      petanqueCourt.classList.add('is-replaying');
-      void petanqueCourt.offsetWidth;
-      petanqueCourt.classList.remove('is-replaying');
+  // Petanque hero video control (respects prefers-reduced-motion)
+  const petanqueVideo = document.getElementById('petanque-video');
+  const toggleVideoBtn = document.getElementById('toggle-petanque-video');
+  if (petanqueVideo && toggleVideoBtn) {
+    const syncVideoButton = () => {
+      const playing = !petanqueVideo.paused && !petanqueVideo.ended;
+      toggleVideoBtn.textContent = playing ? 'Jeda' : 'Putar';
+      toggleVideoBtn.setAttribute('aria-pressed', String(playing));
+    };
+
+    const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!reduceMotionQuery.matches) {
+      petanqueVideo.play().catch(() => {});
+    }
+    syncVideoButton();
+
+    petanqueVideo.addEventListener('play', syncVideoButton);
+    petanqueVideo.addEventListener('pause', syncVideoButton);
+
+    toggleVideoBtn.addEventListener('click', () => {
+      if (petanqueVideo.paused) {
+        petanqueVideo.play().catch(() => {});
+      } else {
+        petanqueVideo.pause();
+      }
+    });
+
+    reduceMotionQuery.addEventListener('change', (e) => {
+      if (e.matches) petanqueVideo.pause();
     });
   }
 
