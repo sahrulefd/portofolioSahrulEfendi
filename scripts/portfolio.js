@@ -27,36 +27,12 @@
     });
   }
 
-  // Petanque hero video control (respects prefers-reduced-motion)
+  // Keep hero petanque video playing silently and continuously
   const petanqueVideo = document.getElementById('petanque-video');
-  const toggleVideoBtn = document.getElementById('toggle-petanque-video');
-  if (petanqueVideo && toggleVideoBtn) {
-    const syncVideoButton = () => {
-      const playing = !petanqueVideo.paused && !petanqueVideo.ended;
-      toggleVideoBtn.textContent = playing ? 'Jeda' : 'Putar';
-      toggleVideoBtn.setAttribute('aria-pressed', String(playing));
-    };
-
-    const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (!reduceMotionQuery.matches) {
-      petanqueVideo.play().catch(() => {});
-    }
-    syncVideoButton();
-
-    petanqueVideo.addEventListener('play', syncVideoButton);
-    petanqueVideo.addEventListener('pause', syncVideoButton);
-
-    toggleVideoBtn.addEventListener('click', () => {
-      if (petanqueVideo.paused) {
-        petanqueVideo.play().catch(() => {});
-      } else {
-        petanqueVideo.pause();
-      }
-    });
-
-    reduceMotionQuery.addEventListener('change', (e) => {
-      if (e.matches) petanqueVideo.pause();
-    });
+  if (petanqueVideo) {
+    petanqueVideo.muted = true;
+    petanqueVideo.volume = 0;
+    petanqueVideo.play().catch(() => {});
   }
 
   // Show all 17 certificates or keep 6 curated picks
@@ -187,7 +163,7 @@
       }
       if (fallbackWa) {
         const waMsg = `Halo Sahrul, saya ${nameVal} (${emailVal}).\nSubjek: ${subjectVal}\n\n${messageVal}`;
-        fallbackWa.href = `https://wa.me/6285833107599?text=${encodeURIComponent(waMsg)}`;
+        fallbackWa.href = `https://wa.me/6282176347747?text=${encodeURIComponent(waMsg)}`;
       }
 
       const originalLabel = submitBtn ? submitBtn.textContent : 'Kirim Pesan';
@@ -198,7 +174,7 @@
       showFormStatus('Sedang mengirim pesan...', 'info');
 
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 6500);
+      const timeoutId = setTimeout(() => controller.abort(), 15000);
 
       try {
         const res = await fetch('https://formsubmit.co/ajax/sahrulefendi160405@gmail.com', {
@@ -223,17 +199,24 @@
 
         const data = await res.json();
         if (data && (data.success === 'true' || data.success === true)) {
-          showFormStatus('Pesan terkirim ke sahrulefendi160405@gmail.com. Terima kasih!', 'success');
+          showFormStatus('Pesan berhasil dikirim ke sahrulefendi160405@gmail.com. Terima kasih!', 'success');
           contactForm.reset();
         } else {
           throw new Error('Gagal konfirmasi');
         }
-      } catch {
+      } catch (err) {
         clearTimeout(timeoutId);
-        showFormStatus(
-          'Layanan relay form sedang gangguan atau timeout. Kamu tetap bisa kirim pesan lewat tombol Email atau WhatsApp di bawah ini:',
-          'error'
-        );
+        if (err && err.name === 'AbortError') {
+          showFormStatus(
+            'Pengiriman membutuhkan waktu lebih lama dari biasanya. Kamu juga bisa memastikan pesan terkirim lewat tombol Email atau WhatsApp di bawah ini:',
+            'info'
+          );
+        } else {
+          showFormStatus(
+            'Pengiriman form belum mendapatkan respons dari server. Kamu tetap bisa kirim pesan lewat tombol Email atau WhatsApp di bawah ini:',
+            'error'
+          );
+        }
         if (fallbackBox) fallbackBox.hidden = false;
       } finally {
         if (submitBtn) {
