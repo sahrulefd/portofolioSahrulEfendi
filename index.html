@@ -1,2406 +1,912 @@
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="id">
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-  <title>Sahrul Efendi Portfolio - Modern Premium Developer Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sahrul Efendi | Web Developer &amp; Atlet Petanque</title>
   <meta name="description"
-    content="Official Sahrul Portfolio. Menampilkan project web development dan Profil Tentang Sahrul Efendi.">
+    content="Portofolio Sahrul Efendi, web developer dan mahasiswa S1 Teknik Informatika UIR (Pekanbaru) yang juga atlet petanque.">
 
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&display=swap" rel="stylesheet">
 
-  <!-- FontAwesome Icons -->
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles/portfolio.css">
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- EmailJS Integration -->
-  <script type="text/javascript" src="https://cdn.emailjs.com/dist/email.min.js"></script>
-
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0RPE8VRFSH"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-0RPE8VRFSH');
-  </script>
-
-  <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "Sahrul Efendi",
-      "url": "https://sahrul-efendi-portfolio.vercel.app",
-      "image": "https://sahrul-efendi-portfolio.vercel.app/image/profil.jpg",
-      "jobTitle": "Web Developer & Network Administrator",
-      "worksFor": {
-        "@type": "Organization",
-        "name": "Freelance"
+      "url": "https://www.sahrulefendi.my.id",
+      "image": "https://www.sahrulefendi.my.id/image/profil.jpg",
+      "jobTitle": "Web Developer & Petanque Athlete",
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Universitas Islam Riau"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Pekanbaru",
+        "addressRegion": "Riau",
+        "addressCountry": "ID"
       },
       "sameAs": [
         "https://github.com/sahrulefd",
         "https://www.linkedin.com/in/sahrul-efendi-3813533bb",
-        "https://www.instagram.com/sahrulefd_"
-      ],
-      "description": "Saya Sahrul Efendi, mahasiswa S1 Teknik Informatika di Universitas Islam Riau (UIR) yang memiliki minat dalam pengembangan web dan infrastruktur jaringan. Saya menikmati proses membangun pengalaman digital yang tidak hanya menarik secara visual, tetapi juga fungsional dan efisien."
+        "https://www.instagram.com/sahrulefd_",
+        "https://www.tiktok.com/@sahrulefndi16"
+      ]
     }
   </script>
-
-  <!-- Custom Tailwind Config -->
-  <script>
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ["Plus Jakarta Sans", "Inter", "sans-serif"],
-            mono: ["JetBrains Mono", "monospace"],
-          },
-          colors: {
-            primary: "#2563EB",
-            secondary: "#60A5FA",
-            accent: "#38BDF8",
-            darkbg: "#030712",
-            darksurface: "#111827",
-          },
-          boxShadow: {
-            'glow-primary': '0 0 25px rgba(37, 99, 235, 0.25)',
-            'glow-accent': '0 0 25px rgba(56, 189, 248, 0.2)',
-          }
-        },
-      },
-    };
-  </script>
-
-  <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="styles/animations.css">
-  <link rel="stylesheet" href="hero.css">
-  <link rel="stylesheet" href="styles/intro-sequence.css">
-  <link rel="stylesheet" href="styles/nexora-blue.css">
-  <link rel="stylesheet" href="styles/scroll-effects.css">
-  <noscript><style>#intro-preloader{display:none!important}</style></noscript>
 </head>
 
-<body class="nexora-page-wrapper selection:bg-blue-600 selection:text-white relative">
+<body>
+  <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
 
-  <!-- Cinematic Nexora Blue Preloader & Split Curtain Intro -->
-  <div id="intro-preloader" role="dialog" aria-label="Loading portfolio">
-    <div class="intro-curtain intro-curtain-top"></div>
-    <div class="intro-curtain intro-curtain-bottom"></div>
-    <div class="intro-bg-grid" aria-hidden="true"></div>
-    <div class="intro-bg-orb" aria-hidden="true"></div>
-
-    <div class="intro-stage">
-      <div class="intro-emblem">
-        <div class="intro-ring-outer" aria-hidden="true"></div>
-        <div class="intro-ring-inner" aria-hidden="true"></div>
-        <img src="image/profil.jpg" alt="Sahrul Efendi" class="intro-avatar">
-      </div>
-
-      <span class="intro-kicker">Portfolio Experience</span>
-      <h2 class="intro-brand-title">SAHRUL <span>EFENDI</span></h2>
-      <p id="intro-status-text" class="intro-status-text">Initializing Experience...</p>
-
-      <div class="intro-progress-wrap">
-        <div class="intro-progress-meta">
-          <span class="intro-progress-label">Loading System</span>
-          <span id="intro-counter" class="intro-counter">0%</span>
-        </div>
-        <div class="intro-bar-track">
-          <div id="intro-bar-fill" class="intro-bar-fill"></div>
-        </div>
-      </div>
-    </div>
-
-    <button id="intro-skip-btn" type="button" class="intro-skip-btn">
-      Skip Intro <i class="fas fa-forward ml-1"></i>
-    </button>
-  </div>
-
-  <!-- Global Top Scroll Progress Bar -->
-  <div class="scroll-progress-track" aria-hidden="true">
-    <div id="scroll-progress-fill" class="scroll-progress-fill"></div>
-  </div>
-
-
-
-  <!-- Interactive Background Overlay & Glowing Elements -->
-  <div class="fixed inset-0 grid-overlay z-[-2]"></div>
-  <div class="fixed inset-0 overflow-hidden pointer-events-none z-[-1]">
-    <!-- Background Glow Blobs -->
-    <div class="glow-spot top-[10%] left-[-10%] animate-pulse-glow"></div>
-    <div class="glow-spot-cyan bottom-[15%] right-[-5%] animate-pulse-glow" style="animation-delay: -3s;"></div>
-    <div class="glow-spot top-[50%] left-[40%] animate-pulse-glow"
-      style="animation-delay: -5s; width: 500px; height: 500px; opacity: 0.1;"></div>
-  </div>
-
-  <!-- NEXORA BLUE STYLED HEADER NAVBAR -->
-  <header class="w-full bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-blue-100/60 shadow-sm transition-all duration-300">
-    <div class="nexora-nav">
-      <!-- Nav Links Left -->
-      <nav class="nexora-nav-links">
-        <a href="#home" class="nexora-nav-link" data-translate="nav-home">Home</a>
-        <a href="#about" class="nexora-nav-link" data-translate="nav-about">Tentang</a>
-        <a href="#projects" class="nexora-nav-link" data-translate="nav-projects">Proyek</a>
-        <a href="#skills" class="nexora-nav-link" data-translate="nav-skills">Keahlian</a>
-        <a href="#certificates" class="nexora-nav-link" data-translate="nav-certificates">Sertifikat</a>
-        <a href="#contact" class="nexora-nav-link" data-translate="nav-contact">Kontak</a>
-      </nav>
-
-      <!-- Brand Logo Center with Profile Avatar -->
-      <a href="#home" class="flex items-center gap-2.5 group text-decoration-none">
-        <img src="image/profil.jpg" alt="Sahrul Efendi Profile" class="w-9 h-9 rounded-full object-cover border-2 border-blue-600 shadow-md group-hover:scale-105 transition-transform duration-300">
-        <span class="text-slate-900 font-black text-xl tracking-tight">SAHRUL<span class="text-blue-600">.</span></span>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-link">
+        <span class="brand-boka" aria-hidden="true"></span>
+        <span>Sahrul Efendi</span>
       </a>
 
-      <!-- Right Action Icons & Badges -->
-      <div class="nexora-nav-actions">
-        <button id="lang-toggle" class="nexora-badge-btn" title="Toggle Language">
-          <i class="fas fa-globe"></i>
-          <span class="lang-text">EN</span>
+      <nav class="nav-desktop" aria-label="Navigasi utama">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#about" class="nav-link">Tentang</a>
+        <a href="#projects" class="nav-link">Proyek</a>
+        <a href="#skills" class="nav-link">Keahlian</a>
+        <a href="#certificates" class="nav-link">Sertifikat</a>
+        <a href="#contact" class="nav-link">Kontak</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://wa.me/6285833107599" target="_blank" rel="noopener noreferrer"
+          class="btn btn-orange btn-nav-wa">
+          WhatsApp
+        </a>
+        <button id="menu-toggle" type="button" class="menu-toggle" aria-expanded="false"
+          aria-controls="mobile-drawer">
+          Menu
         </button>
-
-        <a href="https://github.com/sahrulefd" target="_blank" class="nexora-icon-btn" title="GitHub Profile">
-          <i class="fab fa-github text-lg"></i>
-        </a>
-
-        <a href="#contact" class="nexora-badge-btn bg-blue-600 text-white hover:bg-blue-700 shadow-md">
-          <i class="fas fa-paper-plane"></i>
-          <span>Hire Me</span>
-        </a>
       </div>
     </div>
+
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="Navigasi mobile" hidden>
+      <div class="container mobile-nav-list">
+        <a href="#home" class="mobile-nav-link">Home</a>
+        <a href="#about" class="mobile-nav-link">Tentang</a>
+        <a href="#projects" class="mobile-nav-link">Proyek</a>
+        <a href="#skills" class="mobile-nav-link">Keahlian</a>
+        <a href="#certificates" class="mobile-nav-link">Sertifikat</a>
+        <a href="#contact" class="mobile-nav-link">Kontak</a>
+      </div>
+    </nav>
   </header>
-  <script src="scripts/intro-preloader.js"></script>
 
-  <!-- NEXORA HERO SECTION -->
-  <section id="home" class="relative pt-6 pb-12 overflow-hidden">
-    <!-- Giant Typography Display Banner (Parallax Split) -->
-    <div class="nexora-hero-header-banner">
-      <div class="nexora-banner-text" data-parallax="-32" data-parallax-x="-48" data-parallax-mode="hero">
-        Define Your
-        <span class="nexora-text-highlight">SKILLS</span>
-      </div>
-
-      <div class="hidden md:block" data-parallax="-45" data-parallax-mode="hero">
-        <i class="fas fa-asterisk nexora-star-accent"></i>
-      </div>
-
-      <div class="nexora-banner-text text-right" data-parallax="-32" data-parallax-x="48" data-parallax-mode="hero">
-        Own Your
-        <span class="nexora-text-highlight">FUTURE</span>
-      </div>
-    </div>
-
-    <!-- Main Blue Rounded Card Container -->
-    <div class="nexora-card-wrapper" data-parallax="24" data-parallax-mode="hero">
-      <div class="nexora-blue-card">
-        <!-- Organic Blobs & Dots Pattern Background -->
-        <div class="nexora-card-blob-1" data-parallax="-55" data-parallax-mode="hero"></div>
-        <div class="nexora-card-blob-2" data-parallax="45" data-parallax-mode="hero"></div>
-        <div class="nexora-card-pattern"></div>
-
-        <!-- Left Content Inside Card -->
-        <div class="nexora-left-content" data-parallax="-18" data-parallax-mode="hero">
-          <div class="nexora-badge-tag">
-            <i class="fas fa-code text-xs"></i>
-            <span>✦ Web Developer</span>
+  <main id="main-content">
+    <!-- 1. Home -->
+    <section id="home" class="hero-section">
+      <div class="container">
+        <div class="hero-card">
+          <div>
+            <p class="hero-role">Web Developer · S1 Teknik Informatika UIR · Atlet Petanque</p>
+            <h1 class="hero-title">
+              <span class="hero-name-mask"><span class="hero-name-line hero-name-line-1">Sahrul</span></span>
+              <span class="hero-name-mask"><span class="hero-name-line hero-name-line-2">Efendi</span></span>
+            </h1>
+            <p class="hero-desc">
+              Mahasiswa Teknik Informatika UIR di Pekanbaru yang membangun website, sistem informasi, dan aplikasi
+              mobile. Di luar layar koding, saya aktif bertanding di lapangan petanque.
+            </p>
+            <div class="hero-ctas">
+              <a href="#projects" class="btn btn-orange">Lihat Proyek</a>
+              <a href="https://wa.me/6285833107599" target="_blank" rel="noopener noreferrer" class="btn btn-white">
+                Chat WhatsApp
+              </a>
+            </div>
           </div>
 
-          <h1 class="nexora-card-title">
-            Where Code Meets Creative Design
-          </h1>
+          <div class="petanque-stage">
+            <div id="petanque-court" class="petanque-court" aria-hidden="true">
+              <div class="court-ring"></div>
+              <div class="court-line"></div>
+              <div class="boka-ball"></div>
 
-          <p class="nexora-card-desc">
-            Mahasiswa S1 Teknik Informatika UIR yang berfokus pada Web Development dan UI/UX Modern.
+              <!-- Bola petanque 1 -->
+              <div class="boule-wrap boule-wrap-1">
+                <svg class="boule-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="32" cy="32" r="29" fill="#D2D6D0" stroke="#000000" stroke-width="3" />
+                  <path d="M12 20C24 27 40 27 52 20" stroke="#000000" stroke-width="2.5" stroke-linecap="round" />
+                  <path d="M8 32C22 39 42 39 56 32" stroke="#000000" stroke-width="2.5" stroke-linecap="round" />
+                  <path d="M12 44C24 50 40 50 52 44" stroke="#000000" stroke-width="2.5" stroke-linecap="round" />
+                  <circle cx="22" cy="18" r="3" fill="#FFFFFF" />
+                </svg>
+              </div>
+
+              <!-- Bola petanque 2 -->
+              <div class="boule-wrap boule-wrap-2">
+                <svg class="boule-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="32" cy="32" r="29" fill="#B4BAB3" stroke="#000000" stroke-width="3" />
+                  <path d="M15 16C18 32 18 32 15 48" stroke="#000000" stroke-width="2.5" stroke-linecap="round" />
+                  <path d="M32 7C35 28 35 36 32 57" stroke="#000000" stroke-width="2.5" stroke-linecap="round" />
+                  <path d="M49 16C46 32 46 32 49 48" stroke="#000000" stroke-width="2.5" stroke-linecap="round" />
+                  <circle cx="22" cy="18" r="3" fill="#FFFFFF" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="petanque-meta">
+              <p class="petanque-caption">Dua bola petanque mendekati boka oranye: presisi kode dan lemparan.</p>
+              <button id="replay-petanque" type="button" class="replay-btn">Putar ulang</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Tentang -->
+    <section id="about" class="section-block">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Tentang Saya</span>
+          <h2 class="section-title scroll-title">Koding di laptop, tanding di lapangan petanque</h2>
+          <p class="section-lead">
+            Gabungan kerja teknis untuk instansi dan UMKM, plus disiplin latihan dari arena kompetisi.
           </p>
-
-          <a href="#projects" class="nexora-cta-btn">
-            <span>Lihat Project</span>
-            <i class="fas fa-arrow-right"></i>
-          </a>
-
-          <!-- Social Proof Avatar Badge with Sahrul Profile Photo -->
-          <div class="nexora-avatar-pill">
-            <div class="nexora-avatar-group">
-              <img src="image/profil.jpg" alt="Sahrul Efendi" class="nexora-avatar-thumb">
-            </div>
-            <span class="nexora-avatar-text">7 Project Web Selesai <i class="fas fa-circle-check text-blue-300 ml-1"></i></span>
-          </div>
         </div>
 
-        <!-- Center Central Overlapping Character Image -->
-        <div class="nexora-character-container" data-parallax="-42" data-parallax-mode="hero">
-          <img src="image/profil.jpg" alt="Sahrul Efendi - Web Developer" class="nexora-character-img">
-        </div>
-
-        <!-- Right Content Inside Card -->
-        <div class="nexora-right-content" data-parallax="18" data-parallax-mode="hero">
-          <!-- Feature Icons List -->
-          <div class="nexora-features-list">
-            <div class="nexora-feature-item">
-              <i class="fas fa-bolt nexora-feature-icon"></i>
-              <span class="nexora-feature-label">High Speed</span>
-            </div>
-            <div class="nexora-feature-item">
-              <i class="fas fa-mobile-alt nexora-feature-icon"></i>
-              <span class="nexora-feature-label">Responsive</span>
-            </div>
-            <div class="nexora-feature-item">
-              <i class="fas fa-gem nexora-feature-icon"></i>
-              <span class="nexora-feature-label">Clean Code</span>
-            </div>
-          </div>
-
-          <!-- Featured Project White Card Widget -->
-          <div class="nexora-project-card">
-            <div class="nexora-project-card-header">
-              <span class="nexora-project-card-title">Featured Project</span>
-              <i class="fas fa-laptop-code text-xs text-gray-400"></i>
-            </div>
-            <div class="nexora-project-img-wrapper">
-              <img src="img/nexora_preview.png" alt="Featured Project Preview" class="nexora-project-img">
-            </div>
-            <div>
-              <div class="nexora-project-name">Sahrul Portfolio Portal</div>
-              <div class="nexora-project-sub">Fullstack Web App</div>
-            </div>
-            <a href="#projects" class="nexora-project-btn">
-              <span>View Case Study</span>
-              <i class="fas fa-chevron-right text-xs"></i>
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- About Section -->
-  <section id="about" class="py-28 px-6 sm:px-8 border-t border-white/5 relative">
-    <div class="max-w-7xl mx-auto">
-
-      <!-- Section Header -->
-      <div class="text-center max-w-3xl mx-auto mb-20 reveal">
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4" data-translate="about-title">
-          Tentang Saya</h2>
-        <div class="w-16 h-1 bg-gradient-to-r from-primary to-accent mx-auto mb-6 rounded-full"></div>
-        <p class="text-gray-400 text-base sm:text-lg leading-relaxed" data-translate="about-desc">
-          Saya mahasiswa S1 Teknik Informatika Universitas Islam Riau yang aktif mengembangkan website, sistem
-          informasi, dan UI modern dengan pendekatan kreatif.
-        </p>
-      </div>
-
-      <!-- Main Grid System (Pinned Left Stats + Scrolling Timeline) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-
-        <!-- Visual Stats Cards (Pinned Left Column) -->
-        <div class="lg:col-span-5 about-pinned-col flex flex-col gap-5 reveal">
-          <div class="grid grid-cols-2 gap-4 sm:gap-6">
-
-          <div class="glass-panel glow-card p-6 rounded-2xl text-center group flex flex-col items-center">
-            <div
-              class="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors duration-300 mb-4">
-              <i class="fas fa-folder-open text-xl"></i>
-            </div>
-            <h3 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">7</h3>
-            <p class="text-xs sm:text-sm font-semibold text-slate-600 uppercase tracking-wide"
-              data-translate="about-stat-projects">Project</p>
-          </div>
-
-          <div class="glass-panel glow-card p-6 rounded-2xl text-center group flex flex-col items-center">
-            <div
-              class="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-darkbg transition-colors duration-300 mb-4">
-              <i class="fas fa-award text-xl"></i>
-            </div>
-            <h3 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">16</h3>
-            <p class="text-xs sm:text-sm font-semibold text-slate-600 uppercase tracking-wide"
-              data-translate="about-stat-certs">Sertifikat</p>
-          </div>
-
-          <div class="glass-panel glow-card p-6 rounded-2xl text-center group flex flex-col items-center">
-            <div
-              class="w-12 h-12 rounded-xl bg-secondary/10 border border-secondary/20 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-colors duration-300 mb-4">
-              <i class="fas fa-calendar-alt text-xl"></i>
-            </div>
-            <h3 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">3+</h3>
-            <p class="text-xs sm:text-sm font-semibold text-slate-600 uppercase tracking-wide"
-              data-translate="about-stat-learning">Tahun Belajar</p>
-          </div>
-
-          <div class="glass-panel glow-card p-6 rounded-2xl text-center group flex flex-col items-center">
-            <div
-              class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 group-hover:bg-white group-hover:text-darkbg transition-colors duration-300 mb-4">
-              <i class="fab fa-github text-xl"></i>
-            </div>
-            <h3 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-2" id="github-total-repos">1</h3>
-            <p class="text-xs sm:text-sm font-semibold text-slate-600 uppercase tracking-wide"
-              data-translate="about-stat-github">GitHub Account</p>
-          </div>
-
-          </div>
-
-          <div class="glass-panel p-5 rounded-2xl flex items-center justify-between gap-4">
-            <div>
-              <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-600 block mb-1" data-translate="about-focus-badge">Fokus Saat Ini</span>
-              <p class="text-sm font-bold text-slate-800" data-translate="about-focus-text">Fullstack Web &amp; UI/UX Engineering</p>
-            </div>
-            <div class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200/70 flex items-center justify-center text-blue-600 shrink-0">
-              <i class="fas fa-thumbtack text-sm"></i>
-            </div>
-          </div>
-        </div>
-
-        <!-- Academic & Career Timeline (Right) -->
-        <div class="lg:col-span-7 reveal delay-200">
-          <h3 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight mb-8 flex items-center gap-3">
-            <i class="fas fa-graduation-cap text-primary"></i> <span data-translate="about-education">Pendidikan</span>
-          </h3>
-
-          <div id="about-timeline" class="about-timeline-track relative pl-7 space-y-8 ml-2">
-            <div class="about-timeline-line-bg" aria-hidden="true"></div>
-            <div id="about-timeline-fill" class="about-timeline-line-fill" aria-hidden="true"></div>
-
-            <!-- Timeline Item 1 -->
-            <div class="timeline-item relative group">
-              <!-- Dot Indicator -->
-              <span
-                class="timeline-dot absolute left-[-35px] top-1.5 w-4 h-4 rounded-full bg-primary border-4 border-white"></span>
-              <div class="glass-panel glow-card p-5 rounded-xl border border-white/5">
-                <span class="text-xs font-bold text-blue-600 px-2.5 py-1 rounded bg-blue-50 mb-2 inline-block">2023 -
-                  Sekarang</span>
-                <h4 class="text-base sm:text-lg font-bold text-slate-900 mb-1">Teknik Informatika (S1)</h4>
-                <p class="text-sm font-semibold text-blue-600 mb-2">Universitas Islam Riau (UIR)</p>
-                <p class="text-xs text-slate-600 leading-relaxed">
-                  Fokus pada Rekayasa Perangkat Lunak, Pemrograman Web Modern, Pemrograman Bergerak, dan Pengembangan UI/UX.
-                </p>
+        <div class="about-grid">
+          <div class="about-photo-card">
+            <img src="image/profil.jpg" alt="Foto profil Sahrul Efendi" width="2268" height="2592"
+              fetchpriority="high" class="about-photo">
+            <div class="about-facts">
+              <div class="fact-item">
+                <span class="fact-label">Domisili</span>
+                <span class="fact-value">Pekanbaru, Riau</span>
+              </div>
+              <div class="fact-item">
+                <span class="fact-label">Fokus Utama</span>
+                <span class="fact-value">Web, Sistem Informasi &amp; UI/UX</span>
+              </div>
+              <div class="fact-item">
+                <span class="fact-label">Olahraga</span>
+                <span class="fact-value">Atlet Petanque (RIAU)</span>
               </div>
             </div>
-
-            <!-- Timeline Item 2 -->
-            <div class="timeline-item relative group">
-              <!-- Dot Indicator -->
-              <span
-                class="timeline-dot absolute left-[-35px] top-1.5 w-4 h-4 rounded-full bg-slate-400 border-4 border-white"></span>
-              <div class="glass-panel glow-card p-5 rounded-xl border border-white/5">
-                <span class="text-xs font-bold text-slate-700 px-2.5 py-1 rounded bg-slate-100 mb-2 inline-block">2020 -
-                  2023</span>
-                <h4 class="text-base sm:text-lg font-bold text-slate-900 mb-1">MIPA</h4>
-                <p class="text-sm font-semibold text-slate-700 mb-2">SMAN 1 Benai</p>
-                <p class="text-xs text-slate-600 leading-relaxed">
-                  Mempelajari sains, matematika dasar, serta aktif dalam kegiatan ekstrakurikuler organisasi kesiswaan.
-                </p>
-              </div>
-            </div>
-
-            <!-- Timeline Item 3 -->
-            <div class="timeline-item relative group">
-              <!-- Dot Indicator -->
-              <span
-                class="timeline-dot absolute left-[-35px] top-1.5 w-4 h-4 rounded-full bg-slate-400 border-4 border-white"></span>
-              <div class="glass-panel glow-card p-5 rounded-xl border border-white/5">
-                <span class="text-xs font-bold text-slate-700 px-2.5 py-1 rounded bg-slate-100 mb-2 inline-block">2017 -
-                  2020</span>
-                <h4 class="text-base sm:text-lg font-bold text-slate-900 mb-1">Pendidikan Menengah Pertama</h4>
-                <p class="text-sm font-semibold text-slate-700 mb-2">SMPN 2 Benai</p>
-              </div>
-            </div>
-
-            <!-- Timeline Item 4 -->
-            <div class="timeline-item relative group">
-              <!-- Dot Indicator -->
-              <span
-                class="timeline-dot absolute left-[-35px] top-1.5 w-4 h-4 rounded-full bg-slate-400 border-4 border-white"></span>
-              <div class="glass-panel glow-card p-5 rounded-xl border border-white/5">
-                <span class="text-xs font-bold text-slate-700 px-2.5 py-1 rounded bg-slate-100 mb-2 inline-block">2011 -
-                  2017</span>
-                <h4 class="text-base sm:text-lg font-bold text-slate-900 mb-1">Pendidikan Dasar</h4>
-                <p class="text-sm font-semibold text-slate-700 mb-2">SDN 007 Simandolak</p>
-              </div>
-            </div>
-
           </div>
-        </div>
 
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Projects Section (Pinned Horizontal Scroll Showcase) -->
-  <section id="projects" class="projects-horizontal-section border-t border-slate-200/70 relative">
-    <div id="projects-pin-wrapper" class="horizontal-pin-wrapper">
-      <div id="projects-pinned-stage" class="horizontal-pinned-stage">
-
-        <!-- Pinned Header & Horizontal Controls -->
-        <div class="max-w-7xl w-full mx-auto px-6 sm:px-8 mb-5">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
-              <span
-                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-[11px] font-extrabold text-blue-600 uppercase tracking-wider mb-3">
-                <i class="fas fa-arrows-left-right text-[10px]"></i>
-                <span data-translate="projects-scroll-hint">Scroll Horizontal Showcase</span>
-              </span>
-              <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight"
-                data-translate="projects-title">Featured Projects</h2>
-              <p class="text-slate-600 text-sm sm:text-base mt-1.5 max-w-xl" data-translate="projects-subtitle">
-                Beberapa proyek terbaik yang memadukan kode bersih dan fungsionalitas spasial.
+          <div class="about-content-card">
+            <div class="about-bio">
+              <p>
+                Saya Sahrul Efendi, mahasiswa S1 Teknik Informatika di Universitas Islam Riau (UIR). Sehari-hari saya
+                mengerjakan website, portal layanan instansi, dan rancangan antarmuka yang langsung terpakai oleh
+                pengguna.
+              </p>
+              <p>
+                Di luar urusan kode dan jaringan Cisco, saya aktif berlatih dan bertanding sebagai atlet petanque.
+                Kebiasaan membaca jarak di lapangan ikut terbawa saat menyusun tata letak dan alur interaksi web agar
+                jelas dan tidak berbelit.
               </p>
             </div>
 
-            <div class="flex items-center gap-4 self-start md:self-end">
-              <div id="hscroll-dots" class="hscroll-dots hidden sm:flex" aria-label="Project indicators"></div>
-              <div class="text-xs font-extrabold tracking-widest text-slate-500 uppercase whitespace-nowrap">
-                <span id="hscroll-current" class="text-blue-600 text-base">01</span> / <span>07</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <button id="hscroll-prev" type="button" aria-label="Previous Project" class="hscroll-nav-btn">
-                  <i class="fas fa-arrow-left text-xs"></i>
-                </button>
-                <button id="hscroll-next" type="button" aria-label="Next Project" class="hscroll-nav-btn">
-                  <i class="fas fa-arrow-right text-xs"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="hscroll-progress-rail mt-4">
-            <div id="hscroll-progress-bar" class="hscroll-progress-fill"></div>
-          </div>
-        </div>
-
-        <!-- Horizontal Track Viewport -->
-        <div id="projects-viewport" class="horizontal-viewport">
-          <div id="projects-track" class="horizontal-track">
-
-            <!-- Proyek 1: SIMDATAN -->
-            <article class="hscroll-card is-featured-wide glass-panel glow-card p-6 flex flex-col justify-between group">
-              <div>
-                <div class="flex justify-between items-center mb-3 flex-wrap gap-2">
-                  <div class="flex items-center gap-2">
-                    <span class="text-xs font-black text-blue-600 font-mono">01</span>
-                    <span
-                      class="px-3 py-1 rounded-full bg-green-500/10 border border-green-500/20 text-[11px] font-bold text-green-600">GIS
-                      &amp; Web App</span>
-                  </div>
-                  <div class="flex gap-1.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-accent" title="Featured"></span>
-                    <span class="w-2.5 h-2.5 rounded-full bg-green-400" title="Live"></span>
-                  </div>
-                </div>
-
-                <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">
-                  SIMDATAN</h3>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4 line-clamp-3">
-                  Portal informasi terpadu Dinas Pertanian untuk koordinasi spasial lahan berbasis peta interaktif
-                  (Leaflet), pemantauan kelompok tani, dan estimasi data panen daerah.
-                </p>
-
-                <div class="flex flex-wrap gap-1.5 mb-4">
-                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">Leaflet</span>
-                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">Laravel</span>
-                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">Vue.js</span>
-                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">TailwindCSS</span>
-                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">MySQL</span>
-                </div>
-              </div>
-
-              <div>
-                <div class="parallax-img-wrap h-36 sm:h-40 w-full rounded-xl overflow-hidden border border-slate-200 mb-4 relative">
-                  <img src="img/simdatan.png" alt="SIMDATAN GIS Screenshot"
-                    class="parallax-img w-full h-full object-cover">
-                </div>
-                <div class="flex justify-end">
-                  <a href="https://simdatan.sahrulefendi.my.id" target="_blank"
-                    class="btn-primary px-4 py-2 rounded-lg text-xs font-bold text-white tracking-wider flex items-center gap-1.5">
-                    <i class="fas fa-external-link-alt text-xs"></i> Live Demo
-                  </a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Proyek 2: DTPHKP Pelayanan -->
-            <article class="hscroll-card is-featured-wide glass-panel glow-card p-6 flex flex-col justify-between group">
-              <div>
-                <div class="flex justify-between items-center mb-3 flex-wrap gap-2">
-                  <div class="flex items-center gap-2">
-                    <span class="text-xs font-black text-blue-600 font-mono">02</span>
-                    <span
-                      class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[11px] font-bold text-emerald-600">Public
-                      Service Portal</span>
-                  </div>
-                  <div class="flex gap-1.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-accent" title="Featured"></span>
-                    <span class="w-2.5 h-2.5 rounded-full bg-green-400" title="Live"></span>
-                  </div>
-                </div>
-
-                <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">
-                  DTPHKP Pelayanan</h3>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4 line-clamp-3">
-                  Sistem Informasi Pelayanan dan Administrasi resmi Dinas Tanaman Pangan, Hortikultura dan Ketahanan
-                  Pangan Kabupaten Kuantan Singingi untuk pengajuan layanan online &amp; tracking permohonan.
-                </p>
-
-                <div class="flex flex-wrap gap-1.5 mb-4">
-                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">React</span>
-                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">Vite</span>
-                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">React Router</span>
-                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">TailwindCSS</span>
-                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">Axios</span>
-                </div>
-              </div>
-
-              <div>
-                <div class="parallax-img-wrap h-36 sm:h-40 w-full rounded-xl overflow-hidden border border-slate-200 mb-4 relative">
-                  <img src="img/dtphkp.png" alt="DTPHKP Pelayanan Kuantan Singingi Screenshot"
-                    class="parallax-img w-full h-full object-cover object-top">
-                </div>
-                <div class="flex justify-end">
-                  <a href="https://proyekkpdtphkp.vercel.app/" target="_blank"
-                    class="btn-primary px-4 py-2 rounded-lg text-xs font-bold text-white tracking-wider flex items-center gap-1.5">
-                    <i class="fas fa-external-link-alt text-xs"></i> Live Demo
-                  </a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Proyek 3: Panduan Akademik -->
-            <article class="hscroll-card glass-panel glow-card p-6 flex flex-col justify-between group">
-              <div>
-                <div class="flex justify-between items-center mb-3 flex-wrap gap-2">
-                  <div class="flex items-center gap-2">
-                    <span class="text-xs font-black text-blue-600 font-mono">03</span>
-                    <span
-                      class="px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-[11px] font-bold text-blue-600">Mobile
-                      App</span>
-                  </div>
-                  <span class="w-2.5 h-2.5 rounded-full bg-purple-500" title="Open Source"></span>
-                </div>
-
-                <h3 class="text-xl font-extrabold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">
-                  Panduan Akademik</h3>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4 line-clamp-3">
-                  Aplikasi Android React Native akses jadwal kuliah, informasi dosen, dan telekomunikasi implicit intent.
-                </p>
-
-                <div class="flex flex-wrap gap-1.5 mb-4">
-                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">React Native</span>
-                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">JavaScript</span>
-                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">Android</span>
-                </div>
-              </div>
-
-              <div>
-                <div class="parallax-img-wrap h-36 sm:h-40 w-full rounded-xl overflow-hidden border border-slate-200 mb-4 relative bg-slate-900 flex items-center justify-center p-2">
-                  <img src="img/apkPAM.jpeg" alt="Panduan Akademik App"
-                    class="parallax-img h-full object-contain">
-                </div>
-                <div class="flex justify-end">
-                  <a href="https://github.com/sahrulefd/AplikasiPanduanAkademikMahasiswa.git" target="_blank"
-                    class="btn-secondary px-4 py-2 rounded-lg text-xs font-bold text-slate-800 hover:text-blue-600 flex items-center gap-1.5">
-                    <i class="fab fa-github"></i> Repository
-                  </a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Proyek 4: Portofolio Website -->
-            <article class="hscroll-card glass-panel glow-card p-6 flex flex-col justify-between group">
-              <div>
-                <div class="flex justify-between items-center mb-3 flex-wrap gap-2">
-                  <div class="flex items-center gap-2">
-                    <span class="text-xs font-black text-blue-600 font-mono">04</span>
-                    <span
-                      class="px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-[11px] font-bold text-sky-600">Web
-                      Development</span>
-                  </div>
-                  <span class="w-2.5 h-2.5 rounded-full bg-green-400" title="Live"></span>
-                </div>
-
-                <h3 class="text-xl font-extrabold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">
-                  Portofolio Website</h3>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4 line-clamp-3">
-                  Website portofolio modern dengan desain Nexora Blue, scroll parallax, pinned section, dan integrasi GitHub API.
-                </p>
-
-                <div class="flex flex-wrap gap-1.5 mb-4">
-                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">HTML5</span>
-                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">TailwindCSS</span>
-                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">JavaScript</span>
-                </div>
-              </div>
-
-              <div>
-                <div class="parallax-img-wrap h-36 sm:h-40 w-full rounded-xl overflow-hidden border border-slate-200 mb-4 relative">
-                  <img src="img/nexora_preview.png" alt="Portfolio website screenshot"
-                    class="parallax-img w-full h-full object-cover object-top">
-                </div>
-                <div class="flex justify-end">
-                  <a href="https://www.sahrulefendi.my.id" target="_blank"
-                    class="btn-primary px-4 py-2 rounded-lg text-xs font-bold text-white flex items-center gap-1.5">
-                    <i class="fas fa-external-link-alt text-xs"></i> Live Demo
-                  </a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Proyek 5: Laravel CRUD & Dashboard -->
-            <article class="hscroll-card glass-panel glow-card p-6 flex flex-col justify-between group">
-              <div>
-                <div class="flex justify-between items-center mb-3 flex-wrap gap-2">
-                  <div class="flex items-center gap-2">
-                    <span class="text-xs font-black text-blue-600 font-mono">05</span>
-                    <span
-                      class="px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-[11px] font-bold text-purple-600">Laravel
-                      MVC</span>
-                  </div>
-                  <span class="px-2 py-0.5 rounded bg-purple-50 border border-purple-200 text-[10px] font-semibold text-purple-600">Open Source</span>
-                </div>
-
-                <h3 class="text-xl font-extrabold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">
-                  Laravel CRUD &amp; Dashboard</h3>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4 line-clamp-3">
-                  Panel sistem informasi terintegrasi dengan chart grafik, manajemen role user (RBAC), dan ekspor data PDF/Excel.
-                </p>
-
-                <div class="flex flex-wrap gap-1.5 mb-4">
-                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">PHP</span>
-                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">Laravel</span>
-                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">MySQL</span>
-                </div>
-              </div>
-
-              <div>
-                <div class="h-36 sm:h-40 w-full rounded-xl border border-blue-100 mb-4 bg-gradient-to-br from-blue-600 via-indigo-600 to-slate-900 flex flex-col items-center justify-center p-6 text-white relative overflow-hidden">
-                  <i class="fab fa-laravel text-5xl mb-3 opacity-90"></i>
-                  <span class="text-xs font-bold tracking-widest uppercase opacity-80">MVC Architecture &amp; RBAC</span>
-                </div>
-                <div class="flex justify-end">
-                  <a href="https://github.com/sahrulefd" target="_blank"
-                    class="btn-secondary px-4 py-2 rounded-lg text-xs font-bold text-slate-800 hover:text-blue-600 flex items-center gap-1.5">
-                    <i class="fab fa-github"></i> GitHub
-                  </a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Proyek 6: UI/UX Design Concept -->
-            <article class="hscroll-card glass-panel glow-card p-6 flex flex-col justify-between group">
-              <div>
-                <div class="flex justify-between items-center mb-3 flex-wrap gap-2">
-                  <div class="flex items-center gap-2">
-                    <span class="text-xs font-black text-blue-600 font-mono">06</span>
-                    <span
-                      class="px-3 py-1 rounded-full bg-pink-500/10 border border-pink-500/20 text-[11px] font-bold text-pink-600">Figma
-                      Prototyping</span>
-                  </div>
-                  <span class="px-2 py-0.5 rounded bg-blue-50 border border-blue-200 text-[10px] font-semibold text-blue-600">Featured</span>
-                </div>
-
-                <h3 class="text-xl font-extrabold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">
-                  UI/UX Design Concept</h3>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4 line-clamp-3">
-                  Kumpulan rancangan wireframe high-fidelity, dashboard UI minimalis, dan implementasi component-variant di Figma.
-                </p>
-
-                <div class="flex flex-wrap gap-1.5 mb-4">
-                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">Figma</span>
-                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">Design System</span>
-                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">Prototype</span>
-                </div>
-              </div>
-
-              <div>
-                <div class="h-36 sm:h-40 w-full rounded-xl border border-blue-100 mb-4 bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-800 flex flex-col items-center justify-center p-6 text-white relative overflow-hidden">
-                  <i class="fab fa-figma text-5xl mb-3 opacity-90"></i>
-                  <span class="text-xs font-bold tracking-widest uppercase opacity-80">Interactive Wireframes</span>
-                </div>
-                <div class="flex justify-end">
-                  <a href="https://www.linkedin.com/in/sahrul-efendi-3813533bb" target="_blank"
-                    class="btn-secondary px-4 py-2 rounded-lg text-xs font-bold text-slate-800 hover:text-blue-600 flex items-center gap-1.5">
-                    <i class="fab fa-linkedin text-xs"></i> LinkedIn
-                  </a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Proyek 7: Cisco LAN Topology -->
-            <article class="hscroll-card glass-panel glow-card p-6 flex flex-col justify-between group">
-              <div>
-                <div class="flex justify-between items-center mb-3 flex-wrap gap-2">
-                  <div class="flex items-center gap-2">
-                    <span class="text-xs font-black text-blue-600 font-mono">07</span>
-                    <span
-                      class="px-3 py-1 rounded-full bg-green-500/10 border border-green-500/20 text-[11px] font-bold text-green-600">Networking</span>
-                  </div>
-                  <span class="px-2 py-0.5 rounded bg-green-50 border border-green-200 text-[10px] font-semibold text-green-600">Live Simulation</span>
-                </div>
-
-                <h3 class="text-xl font-extrabold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">
-                  Cisco LAN Topology</h3>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4 line-clamp-3">
-                  Konfigurasi routing dinamis OSPF, VLAN segmentation, DHCP Relay, ACL Security, dan firewall dalam lab jaringan Cisco.
-                </p>
-
-                <div class="flex flex-wrap gap-1.5 mb-4">
-                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">Packet Tracer</span>
-                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">OSPF</span>
-                  <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">VLAN</span>
-                </div>
-              </div>
-
-              <div>
-                <div class="h-36 sm:h-40 w-full rounded-xl border border-blue-100 mb-4 bg-gradient-to-br from-slate-800 via-blue-900 to-cyan-700 flex flex-col items-center justify-center p-6 text-white relative overflow-hidden">
-                  <i class="fas fa-network-wired text-5xl mb-3 opacity-90"></i>
-                  <span class="text-xs font-bold tracking-widest uppercase opacity-80">OSPF &amp; VLAN Security</span>
-                </div>
-                <div class="flex justify-end">
-                  <a href="https://wa.me/6285833107599" target="_blank"
-                    class="btn-secondary px-4 py-2 rounded-lg text-xs font-bold text-slate-800 hover:text-blue-600 flex items-center gap-1.5">
-                    <i class="fas fa-phone text-xs"></i> Contact
-                  </a>
-                </div>
-              </div>
-            </article>
-
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Skills Section -->
-  <section id="skills" class="py-28 px-6 sm:px-8 border-t border-white/5 bg-darksurface/30 relative">
-    <div class="max-w-7xl mx-auto">
-
-      <!-- Section Header -->
-      <div class="text-center max-w-3xl mx-auto mb-20 reveal">
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4" data-translate="skills-title">
-          Keahlian</h2>
-        <div class="w-16 h-1 bg-gradient-to-r from-primary to-accent mx-auto mb-6 rounded-full"></div>
-        <p class="text-gray-400 text-base sm:text-lg leading-relaxed" data-translate="skills-subtitle">
-          Kombinasi keahlian di bidang pengembangan web frontend/backend serta infrastruktur jaringan.
-        </p>
-      </div>
-
-      <!-- Skills Folders Grid (Staggered Scroll Parallax) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 reveal">
-
-        <!-- Frontend Folder -->
-        <div class="glass-panel p-6 rounded-2xl border border-white/5 flex flex-col justify-between" data-parallax="-22" data-parallax-desktop-only>
-          <div>
-            <h3 class="text-lg font-extrabold text-white mb-6 flex items-center gap-3 border-b border-white/5 pb-3">
-              <i class="fas fa-laptop-code text-primary text-xl"></i> Frontend
-            </h3>
-            <div class="space-y-4">
-              <!-- Skill Item -->
-              <div>
-                <div class="flex justify-between text-xs font-semibold mb-1 text-gray-400">
-                  <span>HTML5 / CSS3</span>
-                  <span>95%</span>
-                </div>
-                <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
-                  <div class="bg-primary h-full rounded-full transition-all duration-1000" style="width: 95%"></div>
-                </div>
-              </div>
-              <!-- Skill Item -->
-              <div>
-                <div class="flex justify-between text-xs font-semibold mb-1 text-gray-400">
-                  <span>JavaScript (ES6+)</span>
-                  <span>85%</span>
-                </div>
-                <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
-                  <div class="bg-primary h-full rounded-full transition-all duration-1000" style="width: 85%"></div>
-                </div>
-              </div>
-              <!-- Skill Item -->
-              <div>
-                <div class="flex justify-between text-xs font-semibold mb-1 text-gray-400">
-                  <span>TailwindCSS</span>
-                  <span>90%</span>
-                </div>
-                <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
-                  <div class="bg-primary h-full rounded-full transition-all duration-1000" style="width: 90%"></div>
-                </div>
-              </div>
-              <!-- Skill Item -->
-              <div>
-                <div class="flex justify-between text-xs font-semibold mb-1 text-gray-400">
-                  <span>Vue.js</span>
-                  <span>75%</span>
-                </div>
-                <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
-                  <div class="bg-primary h-full rounded-full transition-all duration-1000" style="width: 75%"></div>
-                </div>
-              </div>
-              <!-- Skill Item -->
-              <div>
-                <div class="flex justify-between text-xs font-semibold mb-1 text-gray-400">
-                  <span>Bootstrap</span>
-                  <span>80%</span>
-                </div>
-                <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
-                  <div class="bg-primary h-full rounded-full transition-all duration-1000" style="width: 80%"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Backend & Databases Folder -->
-        <div class="glass-panel p-6 rounded-2xl border border-white/5 flex flex-col justify-between" data-parallax="16" data-parallax-desktop-only>
-          <div>
-            <h3 class="text-lg font-extrabold text-white mb-6 flex items-center gap-3 border-b border-white/5 pb-3">
-              <i class="fas fa-server text-accent text-xl"></i> Backend & Database
-            </h3>
-            <div class="space-y-4">
-              <!-- Skill Item -->
-              <div>
-                <div class="flex justify-between text-xs font-semibold mb-1 text-gray-400">
-                  <span>PHP</span>
-                  <span>88%</span>
-                </div>
-                <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
-                  <div class="bg-accent h-full rounded-full transition-all duration-1000" style="width: 88%"></div>
-                </div>
-              </div>
-              <!-- Skill Item -->
-              <div>
-                <div class="flex justify-between text-xs font-semibold mb-1 text-gray-400">
-                  <span>Laravel (MVC & API)</span>
-                  <span>85%</span>
-                </div>
-                <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
-                  <div class="bg-accent h-full rounded-full transition-all duration-1000" style="width: 85%"></div>
-                </div>
-              </div>
-              <!-- Skill Item -->
-              <div>
-                <div class="flex justify-between text-xs font-semibold mb-1 text-gray-400">
-                  <span>MySQL</span>
-                  <span>85%</span>
-                </div>
-                <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
-                  <div class="bg-accent h-full rounded-full transition-all duration-1000" style="width: 85%"></div>
-                </div>
-              </div>
-              <!-- Skill Item -->
-              <div>
-                <div class="flex justify-between text-xs font-semibold mb-1 text-gray-400">
-                  <span>Python</span>
-                  <span>70%</span>
-                </div>
-                <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
-                  <div class="bg-accent h-full rounded-full transition-all duration-1000" style="width: 70%"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tools & Network Folder -->
-        <div class="glass-panel p-6 rounded-2xl border border-white/5 flex flex-col justify-between" data-parallax="-22" data-parallax-desktop-only>
-          <div>
-            <h3 class="text-lg font-extrabold text-white mb-6 flex items-center gap-3 border-b border-white/5 pb-3">
-              <i class="fas fa-network-wired text-secondary text-xl"></i> Networking & Tools
-            </h3>
-            <div class="space-y-4">
-              <!-- Skill Item -->
-              <div>
-                <div class="flex justify-between text-xs font-semibold mb-1 text-gray-400">
-                  <span>Cisco CCNA Topology</span>
-                  <span>80%</span>
-                </div>
-                <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
-                  <div class="bg-secondary h-full rounded-full transition-all duration-1000" style="width: 80%"></div>
-                </div>
-              </div>
-              <!-- Skill Item -->
-              <div>
-                <div class="flex justify-between text-xs font-semibold mb-1 text-gray-400">
-                  <span>Git / GitHub</span>
-                  <span>90%</span>
-                </div>
-                <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
-                  <div class="bg-secondary h-full rounded-full transition-all duration-1000" style="width: 90%"></div>
-                </div>
-              </div>
-              <!-- Skill Item -->
-              <div>
-                <div class="flex justify-between text-xs font-semibold mb-1 text-gray-400">
-                  <span>Figma UI/UX</span>
-                  <span>85%</span>
-                </div>
-                <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
-                  <div class="bg-secondary h-full rounded-full transition-all duration-1000" style="width: 85%"></div>
-                </div>
-              </div>
-              <!-- Skill Item -->
-              <div>
-                <div class="flex justify-between text-xs font-semibold mb-1 text-gray-400">
-                  <span>PicsayPro & Design Tools</span>
-                  <span>75%</span>
-                </div>
-                <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
-                  <div class="bg-secondary h-full rounded-full transition-all duration-1000" style="width: 75%"></div>
-                </div>
-              </div>
-              <!-- Skill Item -->
-              <div>
-                <div class="flex justify-between text-xs font-semibold mb-1 text-gray-400">
-                  <span>Postman & Vercel</span>
-                  <span>85%</span>
-                </div>
-                <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
-                  <div class="bg-secondary h-full rounded-full transition-all duration-1000" style="width: 85%"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Tech Stack Icons Minimal Showcase -->
-      <div class="mt-16 flex flex-wrap gap-4 justify-center reveal delay-200">
-        <div
-          class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2 hover:bg-white/10 hover:border-white/20 transition-all duration-300">
-          <i class="fab fa-html5 text-orange-500 text-lg"></i> <span class="text-xs font-bold text-white">HTML5</span>
-        </div>
-        <div
-          class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2 hover:bg-white/10 hover:border-white/20 transition-all duration-300">
-          <i class="fab fa-css3-alt text-blue-400 text-lg"></i> <span class="text-xs font-bold text-white">CSS3</span>
-        </div>
-        <div
-          class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2 hover:bg-white/10 hover:border-white/20 transition-all duration-300">
-          <i class="fab fa-js text-yellow-400 text-lg"></i> <span class="text-xs font-bold text-white">JavaScript</span>
-        </div>
-        <div
-          class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2 hover:bg-white/10 hover:border-white/20 transition-all duration-300">
-          <i class="fas fa-wind text-cyan-400 text-lg"></i> <span
-            class="text-xs font-bold text-white">TailwindCSS</span>
-        </div>
-        <div
-          class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2 hover:bg-white/10 hover:border-white/20 transition-all duration-300">
-          <i class="fab fa-laravel text-red-500 text-lg"></i> <span class="text-xs font-bold text-white">Laravel</span>
-        </div>
-        <div
-          class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2 hover:bg-white/10 hover:border-white/20 transition-all duration-300">
-          <i class="fab fa-vuejs text-green-500 text-lg"></i> <span class="text-xs font-bold text-white">Vue.js</span>
-        </div>
-        <div
-          class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2 hover:bg-white/10 hover:border-white/20 transition-all duration-300">
-          <i class="fab fa-bootstrap text-purple-500 text-lg"></i> <span
-            class="text-xs font-bold text-white">Bootstrap</span>
-        </div>
-        <div
-          class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2 hover:bg-white/10 hover:border-white/20 transition-all duration-300">
-          <i class="fab fa-python text-yellow-500 text-lg"></i> <span class="text-xs font-bold text-white">Python</span>
-        </div>
-        <div
-          class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2 hover:bg-white/10 hover:border-white/20 transition-all duration-300">
-          <i class="fab fa-figma text-pink-400 text-lg"></i> <span class="text-xs font-bold text-white">Figma</span>
-        </div>
-        <div
-          class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2 hover:bg-white/10 hover:border-white/20 transition-all duration-300">
-          <i class="fab fa-github text-white text-lg"></i> <span class="text-xs font-bold text-white">GitHub</span>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Certificates Section -->
-  <section id="certificates" class="py-28 px-6 sm:px-8 border-t border-white/5 relative">
-    <div class="max-w-7xl mx-auto">
-
-      <!-- Section Header -->
-      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4" data-translate="certs-title">
-          Sertifikat</h2>
-        <div class="w-16 h-1 bg-gradient-to-r from-primary to-accent mx-auto mb-6 rounded-full"></div>
-        <p class="text-gray-400 text-base sm:text-lg leading-relaxed" data-translate="certs-subtitle">
-          Kumpulan sertifikasi, piagam penghargaan, dan pelatihan akademik resmi.
-        </p>
-      </div>
-
-      <!-- Filter Controls -->
-      <div class="flex justify-center items-center gap-2 sm:gap-4 mb-12 flex-wrap reveal">
-        <button
-          class="cert-filter-btn px-4 py-2 rounded-full text-xs font-bold tracking-wider uppercase border border-white/10 bg-white/5 text-gray-300 hover:text-white hover:bg-white/10 active-filter transition-all duration-300"
-          data-filter="all">All</button>
-        <button
-          class="cert-filter-btn px-4 py-2 rounded-full text-xs font-bold tracking-wider uppercase border border-white/10 bg-white/5 text-gray-300 hover:text-white hover:bg-white/10 transition-all duration-300"
-          data-filter="2026">2026</button>
-        <button
-          class="cert-filter-btn px-4 py-2 rounded-full text-xs font-bold tracking-wider uppercase border border-white/10 bg-white/5 text-gray-300 hover:text-white hover:bg-white/10 transition-all duration-300"
-          data-filter="2025">2025</button>
-        <button
-          class="cert-filter-btn px-4 py-2 rounded-full text-xs font-bold tracking-wider uppercase border border-white/10 bg-white/5 text-gray-300 hover:text-white hover:bg-white/10 transition-all duration-300"
-          data-filter="2023">2023</button>
-        <button
-          class="cert-filter-btn px-4 py-2 rounded-full text-xs font-bold tracking-wider uppercase border border-white/10 bg-white/5 text-gray-300 hover:text-white hover:bg-white/10 transition-all duration-300"
-          data-filter="2022">2022</button>
-      </div>
-
-      <!-- Certificates Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 reveal">
-
-        <!-- Sertifikat 1 -->
-        <div
-          class="glass-panel rounded-2xl border border-white/10 p-3 flex flex-col justify-between group cursor-pointer cert-card"
-          data-year="2025"
-          onclick="openCertModal(1, 'JUARA II POMNAS XIX JATENG', 'BAPOMI', '2025', 'img/sertifikat 1.jpeg')">
-          <div class="h-44 rounded-xl overflow-hidden mb-4 relative">
-            <img src="img/sertifikat 1.jpeg" alt="JUARA II POMNAS JATENG"
-              class="w-full h-full object-cover group-hover:scale-105 duration-500">
-            <div
-              class="absolute inset-0 bg-darkbg/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-              <span class="text-white text-xs font-bold bg-primary/95 px-3 py-1.5 rounded-full"><i
-                  class="fas fa-eye mr-1"></i> Preview</span>
-            </div>
-          </div>
-          <div class="px-2 pb-2">
-            <span class="text-[10px] font-extrabold text-accent uppercase tracking-wider">POMNAS XIX</span>
-            <h4 class="text-sm font-bold text-white truncate mt-1">JUARA II POMNAS XIX JATENG</h4>
-            <div class="flex items-center justify-between mt-3">
-              <span class="text-[11px] text-gray-500">2025</span>
-              <span class="text-[11px] font-semibold text-gray-400">Petanque</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sertifikat 2 -->
-        <div
-          class="glass-panel rounded-2xl border border-white/10 p-3 flex flex-col justify-between group cursor-pointer cert-card"
-          data-year="2025"
-          onclick="openCertModal(2, '2nd Runner Up Petanque International Competition', 'Universitas Syiah Kuala USK', '2025', 'img/sertifikat 2.jpeg')">
-          <div class="h-44 rounded-xl overflow-hidden mb-4 relative">
-            <img src="img/sertifikat 2.jpeg" alt="2nd RUNNER UP PETANQUE"
-              class="w-full h-full object-cover group-hover:scale-105 duration-500">
-            <div
-              class="absolute inset-0 bg-darkbg/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-              <span class="text-white text-xs font-bold bg-primary/95 px-3 py-1.5 rounded-full"><i
-                  class="fas fa-eye mr-1"></i> Preview</span>
-            </div>
-          </div>
-          <div class="px-2 pb-2">
-            <span class="text-[10px] font-extrabold text-accent uppercase tracking-wider">USK Student Double</span>
-            <h4 class="text-sm font-bold text-white truncate mt-1">2nd Runner Up Double Open USK</h4>
-            <div class="flex items-center justify-between mt-3">
-              <span class="text-[11px] text-gray-500">2025</span>
-              <span class="text-[11px] font-semibold text-gray-400">International</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sertifikat 3 -->
-        <div
-          class="glass-panel rounded-2xl border border-white/10 p-3 flex flex-col justify-between group cursor-pointer cert-card"
-          data-year="2023"
-          onclick="openCertModal(3, 'Seminar Nasional Muda Berkarya', 'Himatif Universitas Islam Riau', '2023', 'img/sertifikat 3.jpeg')">
-          <div class="h-44 rounded-xl overflow-hidden mb-4 relative">
-            <img src="img/sertifikat 3.jpeg" alt="Seminar Nasional"
-              class="w-full h-full object-cover group-hover:scale-105 duration-500">
-            <div
-              class="absolute inset-0 bg-darkbg/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-              <span class="text-white text-xs font-bold bg-primary/95 px-3 py-1.5 rounded-full"><i
-                  class="fas fa-eye mr-1"></i> Preview</span>
-            </div>
-          </div>
-          <div class="px-2 pb-2">
-            <span class="text-[10px] font-extrabold text-accent uppercase tracking-wider">Seminar Nasional</span>
-            <h4 class="text-sm font-bold text-white truncate mt-1">Muda Berkarya Di Era Digital</h4>
-            <div class="flex items-center justify-between mt-3">
-              <span class="text-[11px] text-gray-500">2023</span>
-              <span class="text-[11px] font-semibold text-gray-400">Himatif UIR</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sertifikat 4 -->
-        <div
-          class="glass-panel rounded-2xl border border-white/10 p-3 flex flex-col justify-between group cursor-pointer cert-card"
-          data-year="2022"
-          onclick="openCertModal(4, 'Piagam Penghargaan Pengurus OSIS', 'SMAN 1 Benai', '2022', 'img/sertifikat 4.jpeg')">
-          <div class="h-44 rounded-xl overflow-hidden mb-4 relative">
-            <img src="img/sertifikat 4.jpeg" alt="OSIS SMAN 1 Benai"
-              class="w-full h-full object-cover group-hover:scale-105 duration-500">
-            <div
-              class="absolute inset-0 bg-darkbg/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-              <span class="text-white text-xs font-bold bg-primary/95 px-3 py-1.5 rounded-full"><i
-                  class="fas fa-eye mr-1"></i> Preview</span>
-            </div>
-          </div>
-          <div class="px-2 pb-2">
-            <span class="text-[10px] font-extrabold text-accent uppercase tracking-wider">Organisasi</span>
-            <h4 class="text-sm font-bold text-white truncate mt-1">Piagam Penghargaan OSIS</h4>
-            <div class="flex items-center justify-between mt-3">
-              <span class="text-[11px] text-gray-500">2022</span>
-              <span class="text-[11px] font-semibold text-gray-400">SMA</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sertifikat 5 -->
-        <div
-          class="glass-panel rounded-2xl border border-white/10 p-3 flex flex-col justify-between group cursor-pointer cert-card"
-          data-year="2025"
-          onclick="openCertModal(5, 'IT Exhibition Techno Fest Vol.1', 'Universitas Islam Riau', '2025', 'img/sertifikat 5.jpeg')">
-          <div class="h-44 rounded-xl overflow-hidden mb-4 relative">
-            <img src="img/sertifikat 5.jpeg" alt="TECHNO FEST UIR"
-              class="w-full h-full object-cover group-hover:scale-105 duration-500">
-            <div
-              class="absolute inset-0 bg-darkbg/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-              <span class="text-white text-xs font-bold bg-primary/95 px-3 py-1.5 rounded-full"><i
-                  class="fas fa-eye mr-1"></i> Preview</span>
-            </div>
-          </div>
-          <div class="px-2 pb-2">
-            <span class="text-[10px] font-extrabold text-accent uppercase tracking-wider">IT Exhibition</span>
-            <h4 class="text-sm font-bold text-white truncate mt-1">TECHNO FEST UIR VOL.1</h4>
-            <div class="flex items-center justify-between mt-3">
-              <span class="text-[11px] text-gray-500">2025</span>
-              <span class="text-[11px] font-semibold text-gray-400">Fakultas Teknik</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sertifikat 6 -->
-        <div
-          class="glass-panel rounded-2xl border border-white/10 p-3 flex flex-col justify-between group cursor-pointer cert-card"
-          data-year="2025"
-          onclick="openCertModal(6, 'Juara 1 Cabor Permainan Petanque', 'Dinas Pemuda & Olahraga DKI Jakarta', '2025', 'img/sertifikat 6.jpeg')">
-          <div class="h-44 rounded-xl overflow-hidden mb-4 relative">
-            <img src="img/sertifikat 6.jpeg" alt="JUARA 1 PETANQUE DKI"
-              class="w-full h-full object-cover group-hover:scale-105 duration-500">
-            <div
-              class="absolute inset-0 bg-darkbg/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-              <span class="text-white text-xs font-bold bg-primary/95 px-3 py-1.5 rounded-full"><i
-                  class="fas fa-eye mr-1"></i> Preview</span>
-            </div>
-          </div>
-          <div class="px-2 pb-2">
-            <span class="text-[10px] font-extrabold text-accent uppercase tracking-wider">Kejuaraan Permainan</span>
-            <h4 class="text-sm font-bold text-white truncate mt-1">JUARA 1 PETANQUE</h4>
-            <div class="flex items-center justify-between mt-3">
-              <span class="text-[11px] text-gray-500">2025</span>
-              <span class="text-[11px] font-semibold text-gray-400">Dispora DKI</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sertifikat 7 -->
-        <div
-          class="glass-panel rounded-2xl border border-white/10 p-3 flex flex-col justify-between group cursor-pointer cert-card"
-          data-year="2026"
-          onclick="openCertModal(7, 'Webinar Desain Seri #4 Tahun 2026', 'BRIN / BRIN NLP', '2026', 'img/sertifikat 7.jpeg')">
-          <div class="h-44 rounded-xl overflow-hidden mb-4 relative">
-            <img src="img/sertifikat 7.jpeg" alt="Webinar BRIN"
-              class="w-full h-full object-cover group-hover:scale-105 duration-500">
-            <div
-              class="absolute inset-0 bg-darkbg/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-              <span class="text-white text-xs font-bold bg-primary/95 px-3 py-1.5 rounded-full"><i
-                  class="fas fa-eye mr-1"></i> Preview</span>
-            </div>
-          </div>
-          <div class="px-2 pb-2">
-            <span class="text-[10px] font-extrabold text-accent uppercase tracking-wider">NLP Innovations</span>
-            <h4 class="text-sm font-bold text-white truncate mt-1">Webinar BRIN NLP Seri #4</h4>
-            <div class="flex items-center justify-between mt-3">
-              <span class="text-[11px] text-gray-500">2026</span>
-              <span class="text-[11px] font-semibold text-gray-400">Webinar</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sertifikat 8 -->
-        <div
-          class="glass-panel rounded-2xl border border-white/10 p-3 flex flex-col justify-between group cursor-pointer cert-card"
-          data-year="2026"
-          onclick="openCertModal(8, 'Kuliah Umum Sovereign AI', 'Fakultas Teknik UIR', '2026', 'img/sertifikat 8.png')">
-          <div class="h-44 rounded-xl overflow-hidden mb-4 relative">
-            <img src="img/sertifikat 8.png" alt="Kuliah Umum AI"
-              class="w-full h-full object-cover group-hover:scale-105 duration-500">
-            <div
-              class="absolute inset-0 bg-darkbg/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-              <span class="text-white text-xs font-bold bg-primary/95 px-3 py-1.5 rounded-full"><i
-                  class="fas fa-eye mr-1"></i> Preview</span>
-            </div>
-          </div>
-          <div class="px-2 pb-2">
-            <span class="text-[10px] font-extrabold text-accent uppercase tracking-wider">Sovereign AI</span>
-            <h4 class="text-sm font-bold text-white truncate mt-1">Kuliah Umum Sovereign AI</h4>
-            <div class="flex items-center justify-between mt-3">
-              <span class="text-[11px] text-gray-500">2026</span>
-              <span class="text-[11px] font-semibold text-gray-400">Peserta</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sertifikat 9 -->
-        <div
-          class="glass-panel rounded-2xl border border-white/10 p-3 flex flex-col justify-between group cursor-pointer cert-card"
-          data-year="2026"
-          onclick="openCertModal(9, 'Juara 3 Double Mix Invitasi Petanque 2026', 'Dispora DKI Jakarta', '2026', 'img/Sertifikat 9.jpg')">
-          <div class="h-44 rounded-xl overflow-hidden mb-4 relative">
-            <img src="img/Sertifikat 9.jpg" alt="Juara 3 Double Mix Petanque"
-              class="w-full h-full object-cover group-hover:scale-105 duration-500">
-            <div
-              class="absolute inset-0 bg-darkbg/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-              <span class="text-white text-xs font-bold bg-primary/95 px-3 py-1.5 rounded-full"><i
-                  class="fas fa-eye mr-1"></i> Preview</span>
-            </div>
-          </div>
-          <div class="px-2 pb-2">
-            <span class="text-[10px] font-extrabold text-accent uppercase tracking-wider">Dispora DKI</span>
-            <h4 class="text-sm font-bold text-white truncate mt-1">Juara 3 Double Mix</h4>
-            <div class="flex items-center justify-between mt-3">
-              <span class="text-[11px] text-gray-500">2026</span>
-              <span class="text-[11px] font-semibold text-gray-400">Petanque</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sertifikat 10 -->
-        <div
-          class="glass-panel rounded-2xl border border-white/10 p-3 flex flex-col justify-between group cursor-pointer cert-card"
-          data-year="2026"
-          onclick="openCertModal(10, 'Dasar-Dasar Impor Data', 'Akademi Grafik Neo4j', '2026', 'img/sertifikat 10.jpg')">
-          <div class="h-44 rounded-xl overflow-hidden mb-4 relative">
-            <img src="img/sertifikat 10.jpg" alt="Dasar-Dasar Impor Data Neo4j"
-              class="w-full h-full object-cover group-hover:scale-105 duration-500">
-            <div
-              class="absolute inset-0 bg-darkbg/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-              <span class="text-white text-xs font-bold bg-primary/95 px-3 py-1.5 rounded-full"><i
-                  class="fas fa-eye mr-1"></i> Preview</span>
-            </div>
-          </div>
-          <div class="px-2 pb-2">
-            <span class="text-[10px] font-extrabold text-accent uppercase tracking-wider">Neo4j Academy</span>
-            <h4 class="text-sm font-bold text-white truncate mt-1">Dasar-Dasar Impor Data</h4>
-            <div class="flex items-center justify-between mt-3">
-              <span class="text-[11px] text-gray-500">2026</span>
-              <span class="text-[11px] font-semibold text-gray-400">Sertifikasi</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sertifikat 11 -->
-        <div
-          class="glass-panel rounded-2xl border border-white/10 p-3 flex flex-col justify-between group cursor-pointer cert-card"
-          data-year="2026"
-          onclick="openCertModal(11, 'Neo4j Fundamentals', 'Neo4j GraphAcademy', '2026', 'img/sertifikat 11.jpg')">
-          <div class="h-44 rounded-xl overflow-hidden mb-4 relative">
-            <img src="img/sertifikat 11.jpg" alt="Neo4j Fundamentals"
-              class="w-full h-full object-cover group-hover:scale-105 duration-500">
-            <div
-              class="absolute inset-0 bg-darkbg/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-              <span class="text-white text-xs font-bold bg-primary/95 px-3 py-1.5 rounded-full"><i
-                  class="fas fa-eye mr-1"></i> Preview</span>
-            </div>
-          </div>
-          <div class="px-2 pb-2">
-            <span class="text-[10px] font-extrabold text-accent uppercase tracking-wider">GraphAcademy</span>
-            <h4 class="text-sm font-bold text-white truncate mt-1">Neo4j Fundamentals</h4>
-            <div class="flex items-center justify-between mt-3">
-              <span class="text-[11px] text-gray-500">2026</span>
-              <span class="text-[11px] font-semibold text-gray-400">Sertifikasi</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sertifikat 12 -->
-        <div
-          class="glass-panel rounded-2xl border border-white/10 p-3 flex flex-col justify-between group cursor-pointer cert-card"
-          data-year="2026"
-          onclick="openCertModal(12, 'Dasar-Dasar Pemodelan Data Grafik', 'Akademi Grafik Neo4j', '2026', 'img/sertifikat 12.jpg')">
-          <div class="h-44 rounded-xl overflow-hidden mb-4 relative">
-            <img src="img/sertifikat 12.jpg" alt="Dasar-Dasar Pemodelan Data Grafik"
-              class="w-full h-full object-cover group-hover:scale-105 duration-500">
-            <div
-              class="absolute inset-0 bg-darkbg/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-              <span class="text-white text-xs font-bold bg-primary/95 px-3 py-1.5 rounded-full"><i
-                  class="fas fa-eye mr-1"></i> Preview</span>
-            </div>
-          </div>
-          <div class="px-2 pb-2">
-            <span class="text-[10px] font-extrabold text-accent uppercase tracking-wider">Neo4j Academy</span>
-            <h4 class="text-sm font-bold text-white truncate mt-1">Pemodelan Data Grafik</h4>
-            <div class="flex items-center justify-between mt-3">
-              <span class="text-[11px] text-gray-500">2026</span>
-              <span class="text-[11px] font-semibold text-gray-400">Sertifikasi</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sertifikat 13 -->
-        <div
-          class="glass-panel rounded-2xl border border-white/10 p-3 flex flex-col justify-between group cursor-pointer cert-card"
-          data-year="2026"
-          onclick="openCertModal(13, 'Cypher Fundamentals', 'Neo4j GraphAcademy', '2026', 'img/sertifikat 13.jpg')">
-          <div class="h-44 rounded-xl overflow-hidden mb-4 relative">
-            <img src="img/sertifikat 13.jpg" alt="Cypher Fundamentals"
-              class="w-full h-full object-cover group-hover:scale-105 duration-500">
-            <div
-              class="absolute inset-0 bg-darkbg/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-              <span class="text-white text-xs font-bold bg-primary/95 px-3 py-1.5 rounded-full"><i
-                  class="fas fa-eye mr-1"></i> Preview</span>
-            </div>
-          </div>
-          <div class="px-2 pb-2">
-            <span class="text-[10px] font-extrabold text-accent uppercase tracking-wider">GraphAcademy</span>
-            <h4 class="text-sm font-bold text-white truncate mt-1">Cypher Fundamentals</h4>
-            <div class="flex items-center justify-between mt-3">
-              <span class="text-[11px] text-gray-500">2026</span>
-              <span class="text-[11px] font-semibold text-gray-400">Sertifikasi</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sertifikat 14 -->
-        <div
-          class="glass-panel rounded-2xl border border-white/10 p-3 flex flex-col justify-between group cursor-pointer cert-card"
-          data-year="2026"
-          onclick="openCertModal(14, 'Webinar Pemanfaatan AI untuk Akademik & Penelitian', 'Perpustakaan H. Soeman H.S UIR', '2026', 'img/sertifikat 14.jpg')">
-          <div class="h-44 rounded-xl overflow-hidden mb-4 relative">
-            <img src="img/sertifikat 14.jpg" alt="Webinar Pemanfaatan AI untuk Akademik dan Penelitian"
-              class="w-full h-full object-cover group-hover:scale-105 duration-500">
-            <div
-              class="absolute inset-0 bg-darkbg/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-              <span class="text-white text-xs font-bold bg-primary/95 px-3 py-1.5 rounded-full"><i
-                  class="fas fa-eye mr-1"></i> Preview</span>
-            </div>
-          </div>
-          <div class="px-2 pb-2">
-            <span class="text-[10px] font-extrabold text-accent uppercase tracking-wider">Webinar AI</span>
-            <h4 class="text-sm font-bold text-white truncate mt-1">Pemanfaatan AI untuk Akademik</h4>
-            <div class="flex items-center justify-between mt-3">
-              <span class="text-[11px] text-gray-500">2026</span>
-              <span class="text-[11px] font-semibold text-gray-400">Perpustakaan UIR</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sertifikat 15 -->
-        <div
-          class="glass-panel rounded-2xl border border-white/10 p-3 flex flex-col justify-between group cursor-pointer cert-card"
-          data-year="2025"
-          onclick="openCertModal(15, 'CCNA: Introduction to Networks', 'Cisco Networking Academy (UIR)', '2025', 'img/sertifikat 15.png')">
-          <div class="h-44 rounded-xl overflow-hidden mb-4 relative">
-            <img src="img/sertifikat 15.png" alt="CCNA: Introduction to Networks Certificate"
-              class="w-full h-full object-cover group-hover:scale-105 duration-500">
-            <div
-              class="absolute inset-0 bg-darkbg/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-              <span class="text-white text-xs font-bold bg-primary/95 px-3 py-1.5 rounded-full"><i
-                  class="fas fa-eye mr-1"></i> Preview</span>
-            </div>
-          </div>
-          <div class="px-2 pb-2">
-            <span class="text-[10px] font-extrabold text-accent uppercase tracking-wider">Cisco Networking</span>
-            <h4 class="text-sm font-bold text-white truncate mt-1">CCNA: Introduction to Networks</h4>
-            <div class="flex items-center justify-between mt-3">
-              <span class="text-[11px] text-gray-500">2025</span>
-              <span class="text-[11px] font-semibold text-gray-400">NetAcad UIR</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sertifikat 16 -->
-        <div
-          class="glass-panel rounded-2xl border border-white/10 p-3 flex flex-col justify-between group cursor-pointer cert-card"
-          data-year="2026"
-          onclick="openCertModal(16, 'Getting Started with Cisco Packet Tracer', 'Cisco Networking Academy', '2026', 'img/sertifikat 16.png')">
-          <div class="h-44 rounded-xl overflow-hidden mb-4 relative">
-            <img src="img/sertifikat 16.png" alt="Getting Started with Cisco Packet Tracer Certificate"
-              class="w-full h-full object-cover group-hover:scale-105 duration-500">
-            <div
-              class="absolute inset-0 bg-darkbg/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-              <span class="text-white text-xs font-bold bg-primary/95 px-3 py-1.5 rounded-full"><i
-                  class="fas fa-eye mr-1"></i> Preview</span>
-            </div>
-          </div>
-          <div class="px-2 pb-2">
-            <span class="text-[10px] font-extrabold text-accent uppercase tracking-wider">Cisco Networking</span>
-            <h4 class="text-sm font-bold text-white truncate mt-1">Getting Started with Packet Tracer</h4>
-            <div class="flex items-center justify-between mt-3">
-              <span class="text-[11px] text-gray-500">2026</span>
-              <span class="text-[11px] font-semibold text-gray-400">Cisco NetAcad</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Elegant Certificates Detail Modal -->
-  <div id="certificateModal"
-    class="hidden fixed inset-0 bg-darkbg/90 backdrop-blur-md flex items-center justify-center z-[100] px-4 py-6 transition-all duration-300">
-    <div
-      class="glass-panel rounded-2xl max-w-2xl w-full p-6 border border-white/10 relative shadow-2xl overflow-y-auto max-h-[90vh]">
-      <!-- Close Button -->
-      <button onclick="closeCertModal()"
-        class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/5 border border-white/10 text-white hover:bg-white/10 flex items-center justify-center transition-colors">
-        <i class="fas fa-times"></i>
-      </button>
-
-      <!-- Modal Content -->
-      <h3 id="modalCertHeader" class="text-xs font-bold text-accent uppercase tracking-widest mb-2">Detail Sertifikat
-      </h3>
-      <h2 id="modalCertTitle" class="text-xl sm:text-2xl font-extrabold text-white mb-1">Nama Sertifikat</h2>
-      <p id="modalCertOrg" class="text-sm text-gray-400 mb-6">Penerbit Sertifikat</p>
-
-      <div
-        class="w-full rounded-xl overflow-hidden border border-white/10 mb-6 bg-slate-950 flex items-center justify-center">
-        <img id="modalCertImage" src="" alt="Sertifikat Detail" class="max-h-[350px] object-contain w-full">
-      </div>
-
-      <div class="space-y-4">
-        <h4 class="text-sm font-bold text-white uppercase tracking-wider">Keterangan / Deskripsi</h4>
-        <p id="modalCertDesc" class="text-sm text-gray-400 leading-relaxed">
-          Keterangan tentang sertifikat ini...
-        </p>
-      </div>
-
-      <button onclick="closeCertModal()"
-        class="btn-secondary w-full mt-8 py-3 rounded-xl text-sm font-bold text-white flex items-center justify-center">
-        Tutup
-      </button>
-    </div>
-  </div>
-
-  <!-- GitHub API Statistics Integration Section -->
-  <section id="github" class="py-28 px-6 sm:px-8 border-t border-white/5 relative">
-    <div class="max-w-7xl mx-auto">
-
-      <!-- Section Header -->
-      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4" data-translate="github-title">
-          GitHub Aktivitas</h2>
-        <div class="w-16 h-1 bg-gradient-to-r from-primary to-accent mx-auto mb-6 rounded-full"></div>
-        <p class="text-gray-400 text-base sm:text-lg leading-relaxed" data-translate="github-subtitle">
-          Statistik profil kontribusi dan repositori aktif saya secara realtime.
-        </p>
-      </div>
-
-      <!-- Bento-style Github Integration Box -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 reveal">
-
-        <!-- Big Bento Profile Stats Card -->
-        <div
-          class="lg:col-span-4 glass-panel glow-card p-6 rounded-2xl border border-white/10 flex flex-col justify-between group">
-          <div class="w-full flex items-center gap-4 mb-6">
-            <!-- Dynamic Github Avatar -->
-            <div
-              class="w-16 h-16 rounded-xl overflow-hidden border border-white/10 bg-slate-900 flex items-center justify-center relative">
-              <img id="github-avatar" src="img/profil.jpg" alt="GitHub Avatar" class="w-full h-full object-cover">
-            </div>
             <div>
-              <h3 id="github-name" class="text-lg font-bold text-white leading-tight">Sahrul Efendi</h3>
-              <p id="github-login" class="text-xs font-bold text-accent mt-0.5">@sahrulefd</p>
+              <h3 class="edu-heading">Pendidikan</h3>
+              <ol class="edu-list">
+                <li class="edu-item is-current">
+                  <span class="edu-period">2023 - Sekarang</span>
+                  <span class="edu-school">Universitas Islam Riau (UIR)</span>
+                  <span class="edu-major">S1 Teknik Informatika · Rekayasa Perangkat Lunak, Web &amp; Mobile</span>
+                </li>
+                <li class="edu-item">
+                  <span class="edu-period">2020 - 2023</span>
+                  <span class="edu-school">SMAN 1 Benai</span>
+                  <span class="edu-major">Jurusan MIPA · Aktif di Pengurus OSIS</span>
+                </li>
+                <li class="edu-item">
+                  <span class="edu-period">2017 - 2020</span>
+                  <span class="edu-school">SMPN 2 Benai</span>
+                  <span class="edu-major">Pendidikan Menengah Pertama</span>
+                </li>
+                <li class="edu-item">
+                  <span class="edu-period">2011 - 2017</span>
+                  <span class="edu-school">SDN 007 Simandolak</span>
+                  <span class="edu-major">Pendidikan Dasar</span>
+                </li>
+              </ol>
             </div>
           </div>
-
-          <div class="grid grid-cols-3 gap-3 border-y border-white/5 py-6 mb-6">
-            <div class="text-center">
-              <h4 id="github-repos-count" class="text-2xl font-extrabold text-white">--</h4>
-              <p class="text-[10px] text-gray-500 uppercase font-bold tracking-wider mt-1">Repositories</p>
-            </div>
-            <div class="text-center border-x border-white/5">
-              <h4 id="github-followers" class="text-2xl font-extrabold text-white">--</h4>
-              <p class="text-[10px] text-gray-500 uppercase font-bold tracking-wider mt-1">Followers</p>
-            </div>
-            <div class="text-center">
-              <h4 id="github-following" class="text-2xl font-extrabold text-white">--</h4>
-              <p class="text-[10px] text-gray-500 uppercase font-bold tracking-wider mt-1">Following</p>
-            </div>
-          </div>
-
-          <div class="space-y-4">
-            <div class="flex items-center justify-between text-xs text-gray-400">
-              <span class="flex items-center gap-1.5"><i class="fas fa-map-marker-alt text-primary"></i> Location</span>
-              <span id="github-location" class="font-semibold text-white">Indonesia</span>
-            </div>
-            <div class="flex items-center justify-between text-xs text-gray-400">
-              <span class="flex items-center gap-1.5"><i class="fas fa-link text-accent"></i> Website</span>
-              <a href="https://sahrul-efendi-portfolio.vercel.app"
-                class="font-semibold text-accent hover:underline">Vercel</a>
-            </div>
-          </div>
-
-          <a href="https://github.com/sahrulefd" target="_blank"
-            class="btn-primary w-full py-3 rounded-xl text-xs font-extrabold text-white tracking-wider flex items-center justify-center gap-2 mt-8">
-            <i class="fab fa-github text-sm"></i> Kunjungi GitHub
-          </a>
         </div>
-
-        <!-- Big Bento Contribution Graph and Repos Card -->
-        <div class="lg:col-span-8 flex flex-col gap-6">
-
-          <!-- Simulated Contribution Grid -->
-          <div class="glass-panel p-6 rounded-2xl border border-slate-200">
-            <div class="flex justify-between items-center mb-4 flex-wrap gap-2">
-              <h4 class="text-sm font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-                <i class="fas fa-calendar-alt text-blue-600"></i> Yearly Contributions Graph
-              </h4>
-              <div class="flex items-center gap-1.5 text-[11px] text-slate-600 font-bold">
-                <span>Less</span>
-                <span class="w-3 h-3 rounded-sm level-0 border border-slate-300"></span>
-                <span class="w-3 h-3 rounded-sm level-1"></span>
-                <span class="w-3 h-3 rounded-sm level-2"></span>
-                <span class="w-3 h-3 rounded-sm level-3"></span>
-                <span class="w-3 h-3 rounded-sm level-4"></span>
-                <span>More</span>
-              </div>
-            </div>
-
-            <!-- Github Contribution Chart Grid -->
-            <div class="overflow-x-auto">
-              <div class="min-w-[600px] p-3 bg-slate-50/80 rounded-xl border border-slate-200">
-                <div class="github-contribution-graph" id="contribution-graph-grid">
-                  <!-- Generated by JavaScript -->
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Dynamic Active Repos List Header -->
-          <div class="glass-panel p-6 rounded-2xl border border-white/10">
-            <h4 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2 mb-4">
-              <i class="fas fa-code text-accent"></i> Active Public Repositories
-            </h4>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="github-repos-list">
-              <!-- Loading Placeholders -->
-              <div class="p-4 rounded-xl bg-white/5 border border-white/10 loading h-24"></div>
-              <div class="p-4 rounded-xl bg-white/5 border border-white/10 loading h-24"></div>
-            </div>
-          </div>
-
-        </div>
-
       </div>
+    </section>
 
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section id="contact" class="py-28 px-6 sm:px-8 border-t border-white/5 relative">
-    <div class="max-w-7xl mx-auto">
-
-      <!-- Section Header -->
-      <div class="text-center max-w-3xl mx-auto mb-20 reveal">
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4" data-translate="contact-title">
-          Hubungi Saya</h2>
-        <div class="w-16 h-1 bg-gradient-to-r from-primary to-accent mx-auto mb-6 rounded-full"></div>
-        <p class="text-gray-400 text-base sm:text-lg leading-relaxed" data-translate="contact-subtitle">
-          Punya proyek menarik atau sekedar ingin menyapa? Silakan kirimkan pesan Anda di bawah ini.
-        </p>
-      </div>
-
-      <!-- Main Layout -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start reveal">
-
-        <!-- Contact Information Links (Left) -->
-        <div class="lg:col-span-4 flex flex-col gap-6">
-          <h3 class="text-xl font-extrabold text-white tracking-tight mb-2" data-translate="contact-info">Informasi
-            Kontak</h3>
-
-          <div class="glass-panel p-6 rounded-2xl border border-white/10 flex items-start gap-4">
-            <div
-              class="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
-              <i class="fas fa-map-marker-alt text-lg"></i>
-            </div>
-            <div>
-              <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-1">Lokasi</h4>
-              <p class="text-sm text-gray-400">Riau, Indonesia</p>
-            </div>
-          </div>
-
-          <div class="glass-panel p-6 rounded-2xl border border-white/10 flex items-start gap-4">
-            <div
-              class="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent">
-              <i class="fas fa-envelope text-lg"></i>
-            </div>
-            <div>
-              <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-1">Email</h4>
-              <p class="text-sm text-gray-400 break-all">sahrulefendi160405@gmail.com</p>
-            </div>
-          </div>
-
-          <div class="glass-panel p-6 rounded-2xl border border-white/10 flex items-start gap-4">
-            <div
-              class="w-10 h-10 rounded-xl bg-secondary/10 border border-secondary/20 flex items-center justify-center text-secondary">
-              <i class="fas fa-phone text-lg"></i>
-            </div>
-            <div>
-              <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-1">WhatsApp</h4>
-              <p class="text-sm text-gray-400">0858-3310-7599</p>
-            </div>
-          </div>
+    <!-- 3. Proyek (4 kartu utama + 3 baris ringkas) -->
+    <section id="projects" class="section-block">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Proyek</span>
+          <h2 class="section-title scroll-title">Hasil kerja nyata dan repositori</h2>
+          <p class="section-lead">
+            Empat proyek utama dengan pratinjau langsung, ditambah tiga pengerjaan ringkas lainnya.
+          </p>
         </div>
 
-        <!-- Contact Form Container (Right) -->
-        <div class="lg:col-span-8 glass-panel p-6 sm:p-8 rounded-3xl border border-white/10 relative">
-
-          <h3 class="text-xl font-extrabold text-white tracking-tight mb-8" data-translate="contact-send">Kirim Pesan
-          </h3>
-
-          <form id="contact-form" action="https://formsubmit.co/sahrulefendi160405@gmail.com" method="POST"
-            class="space-y-6">
-
-            <!-- Floating label Name input -->
-            <div class="relative">
-              <input type="text" id="form-name" name="name"
-                class="form-input w-full px-4 py-3.5 rounded-xl font-medium text-white text-sm" placeholder=" "
-                required>
-              <label for="form-name"
-                class="floating-label absolute left-4 top-3.5 text-xs font-bold text-gray-500 uppercase tracking-wider pointer-events-none"
-                data-translate="contact-label-name">Nama Anda</label>
+        <div class="projects-main-grid">
+          <!-- Kartu Utama 1 -->
+          <article class="project-card">
+            <div>
+              <div class="project-thumb-wrap">
+                <img src="img/simdatan.png" alt="Tampilan aplikasi pemetaan lahan SIMDATAN" width="1024" height="550"
+                  loading="lazy" class="project-thumb">
+              </div>
+              <div class="project-meta" style="margin-top: 14px;">
+                <span class="project-num">01</span>
+                <span class="project-cat">GIS &amp; Web App</span>
+              </div>
+              <h3 class="project-title">SIMDATAN</h3>
+              <p class="project-desc">
+                Portal informasi Dinas Pertanian untuk pemetaan koordinasi spasial lahan lewat Leaflet, pendataan
+                kelompok tani, dan estimasi panen daerah.
+              </p>
             </div>
 
-            <!-- Floating label Email input -->
-            <div class="relative">
-              <input type="email" id="form-email" name="email"
-                class="form-input w-full px-4 py-3.5 rounded-xl font-medium text-white text-sm" placeholder=" "
-                required>
-              <label for="form-email"
-                class="floating-label absolute left-4 top-3.5 text-xs font-bold text-gray-500 uppercase tracking-wider pointer-events-none"
-                data-translate="contact-label-email">Email Anda</label>
-            </div>
-
-            <!-- Floating label Subject input -->
-            <div class="relative">
-              <input type="text" id="form-subject" name="subject"
-                class="form-input w-full px-4 py-3.5 rounded-xl font-medium text-white text-sm" placeholder=" "
-                required>
-              <label for="form-subject"
-                class="floating-label absolute left-4 top-3.5 text-xs font-bold text-gray-500 uppercase tracking-wider pointer-events-none"
-                data-translate="contact-label-subject">Subjek</label>
-            </div>
-
-            <!-- Floating label Message textarea -->
-            <div class="relative">
-              <textarea id="form-message" name="message" rows="5"
-                class="form-input w-full px-4 py-3.5 rounded-xl font-medium text-white text-sm" placeholder=" "
-                required></textarea>
-              <label for="form-message"
-                class="floating-label absolute left-4 top-3.5 text-xs font-bold text-gray-500 uppercase tracking-wider pointer-events-none"
-                data-translate="contact-label-message">Pesan Anda</label>
-            </div>
-
-            <!-- Anti-Captcha Formsubmit options -->
-            <input type="hidden" name="_captcha" value="false">
-
-            <!-- Inline Status & Fallback Box (prevents leaving page on FormSubmit 521) -->
-            <div id="contact-status-box" class="hidden rounded-xl p-4 text-sm border" role="status" aria-live="polite">
-              <p id="contact-status-text" class="font-semibold m-0" style="color: #0f172a;"></p>
-              <div id="contact-fallback-actions" class="hidden flex-wrap gap-3 mt-3">
-                <a id="contact-fallback-mailto" href="mailto:sahrulefendi160405@gmail.com"
-                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-xs font-bold transition-colors"
-                  style="color: #ffffff;">
-                  <i class="fas fa-envelope" aria-hidden="true"></i>
-                  <span>Kirim via Aplikasi Email</span>
-                </a>
-                <a id="contact-fallback-wa" href="https://wa.me/6285833107599" target="_blank" rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-xs font-bold transition-colors"
-                  style="color: #ffffff;">
-                  <i class="fab fa-whatsapp" aria-hidden="true"></i>
-                  <span>Kirim via WhatsApp</span>
+            <div>
+              <div class="tag-row">
+                <span class="tag-chip">Leaflet</span>
+                <span class="tag-chip">Laravel</span>
+                <span class="tag-chip">Vue.js</span>
+                <span class="tag-chip">TailwindCSS</span>
+                <span class="tag-chip">MySQL</span>
+              </div>
+              <div class="project-footer">
+                <a href="https://simdatan.sahrulefendi.my.id" target="_blank" rel="noopener noreferrer"
+                  class="project-link">
+                  Buka Website
                 </a>
               </div>
             </div>
+          </article>
 
-            <button id="contact-submit-btn" type="submit"
-              class="btn-primary w-full py-4 rounded-xl text-sm font-extrabold uppercase text-white tracking-wider flex items-center justify-center gap-2">
-              <i class="fas fa-paper-plane text-xs"></i> <span data-translate="contact-button" style="color: #ffffff;">Kirim Pesan</span>
+          <!-- Kartu Utama 2 -->
+          <article class="project-card">
+            <div>
+              <div class="project-thumb-wrap">
+                <img src="img/dtphkp.png" alt="Tampilan portal pelayanan DTPHKP Kabupaten Kuantan Singingi"
+                  width="1280" height="720" loading="lazy" class="project-thumb">
+              </div>
+              <div class="project-meta" style="margin-top: 14px;">
+                <span class="project-num">02</span>
+                <span class="project-cat">Portal Layanan Publik</span>
+              </div>
+              <h3 class="project-title">DTPHKP Pelayanan</h3>
+              <p class="project-desc">
+                Sistem informasi pelayanan dan administrasi resmi DTPHKP Kabupaten Kuantan Singingi untuk pengajuan
+                layanan daring dan pelacakan status permohonan.
+              </p>
+            </div>
+
+            <div>
+              <div class="tag-row">
+                <span class="tag-chip">React</span>
+                <span class="tag-chip">Vite</span>
+                <span class="tag-chip">React Router</span>
+                <span class="tag-chip">TailwindCSS</span>
+                <span class="tag-chip">Axios</span>
+              </div>
+              <div class="project-footer">
+                <a href="https://proyekkpdtphkp.vercel.app/" target="_blank" rel="noopener noreferrer"
+                  class="project-link">
+                  Buka Website
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Kartu Utama 3 -->
+          <article class="project-card">
+            <div>
+              <div class="project-thumb-wrap is-portrait">
+                <img src="img/apkPAM.jpeg" alt="Tampilan aplikasi Android Panduan Akademik Mahasiswa" width="511"
+                  height="1600" loading="lazy" class="project-thumb">
+              </div>
+              <div class="project-meta" style="margin-top: 14px;">
+                <span class="project-num">03</span>
+                <span class="project-cat">Aplikasi Android</span>
+              </div>
+              <h3 class="project-title">Panduan Akademik Mahasiswa</h3>
+              <p class="project-desc">
+                Aplikasi mobile React Native untuk mengakses jadwal kuliah, daftar informasi dosen, dan panggilan cepat
+                memakai implicit intent Android.
+              </p>
+            </div>
+
+            <div>
+              <div class="tag-row">
+                <span class="tag-chip">React Native</span>
+                <span class="tag-chip">JavaScript</span>
+                <span class="tag-chip">Android</span>
+              </div>
+              <div class="project-footer">
+                <a href="https://github.com/sahrulefd/AplikasiPanduanAkademikMahasiswa.git" target="_blank"
+                  rel="noopener noreferrer" class="project-link">
+                  Lihat Repo GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Kartu Utama 4 -->
+          <article class="project-card">
+            <div>
+              <div class="project-thumb-wrap">
+                <img src="img/nexora_preview.png" alt="Pratinjau situs portofolio web Sahrul Efendi" width="1920"
+                  height="1032" loading="lazy" class="project-thumb">
+              </div>
+              <div class="project-meta" style="margin-top: 14px;">
+                <span class="project-num">04</span>
+                <span class="project-cat">Web Development</span>
+              </div>
+              <h3 class="project-title">Portofolio Website</h3>
+              <p class="project-desc">
+                Situs portofolio personal yang menampilkan dokumentasi proyek web, mobile, sertifikat, dan akses kontak
+                cepat bagi perekrut maupun klien.
+              </p>
+            </div>
+
+            <div>
+              <div class="tag-row">
+                <span class="tag-chip">HTML5</span>
+                <span class="tag-chip">CSS3</span>
+                <span class="tag-chip">JavaScript</span>
+              </div>
+              <div class="project-footer">
+                <a href="https://www.sahrulefendi.my.id" target="_blank" rel="noopener noreferrer"
+                  class="project-link">
+                  Buka Website
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 3 Baris Ringkas -->
+        <div class="projects-compact-wrap">
+          <h3 class="compact-heading">Proyek &amp; Eksplorasi Lainnya</h3>
+          <ol class="projects-compact-list">
+            <li class="project-row">
+              <div class="project-row-main">
+                <h4 class="project-row-title">05. Laravel CRUD &amp; Dashboard</h4>
+                <p class="project-row-desc">
+                  Panel sistem informasi dengan grafik, pembagian peran pengguna (RBAC), dan ekspor laporan PDF/Excel.
+                </p>
+              </div>
+              <div class="tag-row">
+                <span class="tag-chip">PHP</span>
+                <span class="tag-chip">Laravel</span>
+                <span class="tag-chip">MySQL</span>
+              </div>
+              <a href="https://github.com/sahrulefd" target="_blank" rel="noopener noreferrer"
+                class="project-row-link">
+                Cek GitHub
+              </a>
+            </li>
+
+            <li class="project-row">
+              <div class="project-row-main">
+                <h4 class="project-row-title">06. UI/UX Design Concept</h4>
+                <p class="project-row-desc">
+                  Rancangan wireframe high-fidelity, dashboard minimalis, dan variasi komponen sistem desain di Figma.
+                </p>
+              </div>
+              <div class="tag-row">
+                <span class="tag-chip">Figma</span>
+                <span class="tag-chip">Design System</span>
+                <span class="tag-chip">Prototype</span>
+              </div>
+              <a href="https://www.linkedin.com/in/sahrul-efendi-3813533bb" target="_blank" rel="noopener noreferrer"
+                class="project-row-link">
+                Lihat LinkedIn
+              </a>
+            </li>
+
+            <li class="project-row">
+              <div class="project-row-main">
+                <h4 class="project-row-title">07. Cisco LAN Topology</h4>
+                <p class="project-row-desc">
+                  Konfigurasi routing dinamis OSPF, segmentasi VLAN, DHCP Relay, dan aturan ACL di Cisco Packet Tracer.
+                </p>
+              </div>
+              <div class="tag-row">
+                <span class="tag-chip">Packet Tracer</span>
+                <span class="tag-chip">OSPF</span>
+                <span class="tag-chip">VLAN</span>
+              </div>
+              <a href="#certificates" class="project-row-link">
+                Lihat Sertifikat Cisco
+              </a>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Keahlian (3 kelompok tag tanpa persentase) -->
+    <section id="skills" class="section-block">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Keahlian</span>
+          <h2 class="section-title scroll-title">Teknologi dan alat yang dipakai sehari-hari</h2>
+          <p class="section-lead">
+            Disusun per bidang supaya mudah dipindai tanpa angka persentase buatan.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-group skill-group-accent">
+            <h3 class="skill-group-title">Frontend &amp; Mobile</h3>
+            <p class="skill-group-desc">Membangun tampilan web responsif dan antarmuka aplikasi Android.</p>
+            <ul class="skill-tag-list">
+              <li class="skill-tag">HTML5</li>
+              <li class="skill-tag">CSS3</li>
+              <li class="skill-tag">JavaScript (ES6+)</li>
+              <li class="skill-tag">TailwindCSS</li>
+              <li class="skill-tag">Vue.js</li>
+              <li class="skill-tag">React</li>
+              <li class="skill-tag">React Native</li>
+              <li class="skill-tag">Bootstrap</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-group-title">Backend &amp; Database</h3>
+            <p class="skill-group-desc">Mengolah data aplikasi, autentikasi peran, dan alur API server.</p>
+            <ul class="skill-tag-list">
+              <li class="skill-tag">PHP</li>
+              <li class="skill-tag">Laravel (MVC &amp; API)</li>
+              <li class="skill-tag">MySQL</li>
+              <li class="skill-tag">Python</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-group-title">Jaringan &amp; Tools</h3>
+            <p class="skill-group-desc">Desain prototipe, manajemen versi kode, deploy, dan simulasi jaringan.</p>
+            <ul class="skill-tag-list">
+              <li class="skill-tag">Cisco CCNA Topology</li>
+              <li class="skill-tag">Cisco Packet Tracer</li>
+              <li class="skill-tag">Git &amp; GitHub</li>
+              <li class="skill-tag">Figma UI/UX</li>
+              <li class="skill-tag">Postman</li>
+              <li class="skill-tag">Vercel</li>
+              <li class="skill-tag">PicsayPro</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Sertifikat (6 pilihan dari 16) -->
+    <section id="certificates" class="section-block">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Sertifikat</span>
+          <h2 class="section-title scroll-title">6 pilihan dari 16 sertifikat dan piagam</h2>
+          <p class="section-lead">
+            Menampilkan prestasi petanque tingkat nasional maupun sertifikasi jaringan dan akademik terbaru. Klik kartu
+            untuk melihat ukuran penuh.
+          </p>
+        </div>
+
+        <div class="certs-grid">
+          <!-- Pilihan 1 -->
+          <article class="cert-card">
+            <button type="button" class="cert-trigger" data-cat="Petanque · POMNAS XIX"
+              data-title="Juara II POMNAS XIX Jateng" data-org="BAPOMI" data-year="2025"
+              data-img="img/sertifikat 1.jpeg"
+              data-desc="Sertifikat prestasi Juara II cabang olahraga Petanque pada Pekan Olahraga Mahasiswa Nasional (POMNAS) XIX Jawa Tengah tahun 2025.">
+              <div class="cert-thumb-wrap">
+                <img src="img/sertifikat 1.jpeg" alt="Sertifikat Juara II POMNAS XIX Jateng 2025" width="2143"
+                  height="3052" loading="lazy" class="cert-thumb">
+              </div>
+              <div class="cert-info">
+                <span class="cert-cat">Petanque · 2025</span>
+                <h3 class="cert-title">Juara II POMNAS XIX Jateng</h3>
+                <span class="cert-org">BAPOMI</span>
+              </div>
             </button>
-          </form>
+          </article>
+
+          <!-- Pilihan 2 -->
+          <article class="cert-card">
+            <button type="button" class="cert-trigger" data-cat="Petanque · Kejuaraan"
+              data-title="Juara 1 Cabor Permainan Petanque" data-org="Dispora DKI Jakarta" data-year="2025"
+              data-img="img/sertifikat 6.jpeg"
+              data-desc="Juara 1 Petanque pada Invitasi Cabang Olahraga Permainan yang diselenggarakan oleh Dinas Pemuda dan Olahraga Provinsi DKI Jakarta.">
+              <div class="cert-thumb-wrap">
+                <img src="img/sertifikat 6.jpeg" alt="Sertifikat Juara 1 Petanque Dispora DKI Jakarta 2025"
+                  width="1263" height="892" loading="lazy" class="cert-thumb">
+              </div>
+              <div class="cert-info">
+                <span class="cert-cat">Petanque · 2025</span>
+                <h3 class="cert-title">Juara 1 Permainan Petanque</h3>
+                <span class="cert-org">Dispora DKI Jakarta</span>
+              </div>
+            </button>
+          </article>
+
+          <!-- Pilihan 3 -->
+          <article class="cert-card">
+            <button type="button" class="cert-trigger" data-cat="Petanque · Internasional"
+              data-title="2nd Runner Up Petanque International Competition" data-org="Universitas Syiah Kuala (USK)"
+              data-year="2025" data-img="img/sertifikat 2.jpeg"
+              data-desc="2nd Runner Up pada kompetisi internasional petanque mahasiswa dan ganda terbuka FKIP Universitas Syiah Kuala tahun 2025.">
+              <div class="cert-thumb-wrap">
+                <img src="img/sertifikat 2.jpeg" alt="Sertifikat 2nd Runner Up Petanque International USK 2025"
+                  width="1742" height="1228" loading="lazy" class="cert-thumb">
+              </div>
+              <div class="cert-info">
+                <span class="cert-cat">Petanque · 2025</span>
+                <h3 class="cert-title">2nd Runner Up International Open</h3>
+                <span class="cert-org">Universitas Syiah Kuala (USK)</span>
+              </div>
+            </button>
+          </article>
+
+          <!-- Pilihan 4 -->
+          <article class="cert-card">
+            <button type="button" class="cert-trigger" data-cat="Cisco Networking"
+              data-title="CCNA: Introduction to Networks" data-org="Cisco Networking Academy (UIR)" data-year="2025"
+              data-img="img/sertifikat 15.png"
+              data-desc="Sertifikat kelulusan CCNA: Introduction to Networks dari program Cisco Networking Academy di Universitas Islam Riau (selesai 27 Juli 2025).">
+              <div class="cert-thumb-wrap">
+                <img src="img/sertifikat 15.png" alt="Sertifikat CCNA Introduction to Networks Cisco NetAcad"
+                  width="2000" height="1355" loading="lazy" class="cert-thumb">
+              </div>
+              <div class="cert-info">
+                <span class="cert-cat">Jaringan · 2025</span>
+                <h3 class="cert-title">CCNA: Introduction to Networks</h3>
+                <span class="cert-org">Cisco Networking Academy UIR</span>
+              </div>
+            </button>
+          </article>
+
+          <!-- Pilihan 5 -->
+          <article class="cert-card">
+            <button type="button" class="cert-trigger" data-cat="Cisco Networking"
+              data-title="Getting Started with Cisco Packet Tracer" data-org="Cisco Networking Academy"
+              data-year="2026" data-img="img/sertifikat 16.png"
+              data-desc="Sertifikat kelulusan kursus Getting Started with Cisco Packet Tracer dari Cisco Networking Academy (selesai 12 Desember 2026, Cert ID: 2c7b747f-9db6-458e-8142-a377ed8ee08c).">
+              <div class="cert-thumb-wrap">
+                <img src="img/sertifikat 16.png" alt="Sertifikat Getting Started with Cisco Packet Tracer 2026"
+                  width="2000" height="1355" loading="lazy" class="cert-thumb">
+              </div>
+              <div class="cert-info">
+                <span class="cert-cat">Jaringan · 2026</span>
+                <h3 class="cert-title">Getting Started with Packet Tracer</h3>
+                <span class="cert-org">Cisco Networking Academy</span>
+              </div>
+            </button>
+          </article>
+
+          <!-- Pilihan 6 -->
+          <article class="cert-card">
+            <button type="button" class="cert-trigger" data-cat="Akademik &amp; AI"
+              data-title="Webinar Pemanfaatan AI untuk Akademik dan Penelitian"
+              data-org="Perpustakaan H. Soeman H.S UIR" data-year="2026" data-img="img/sertifikat 14.jpg"
+              data-desc="Sertifikat peserta pelatihan Webinar Pemanfaatan Artificial Intelligence untuk Akademik dan Penelitian di UIR pada 29 September 2026 (No: 233510312 /AI/5-PSTK/2026).">
+              <div class="cert-thumb-wrap">
+                <img src="img/sertifikat 14.jpg" alt="Sertifikat Webinar Pemanfaatan AI Perpustakaan UIR 2026"
+                  width="1024" height="723" loading="lazy" class="cert-thumb">
+              </div>
+              <div class="cert-info">
+                <span class="cert-cat">Akademik · 2026</span>
+                <h3 class="cert-title">Webinar AI untuk Akademik</h3>
+                <span class="cert-org">Perpustakaan H. Soeman H.S UIR</span>
+              </div>
+            </button>
+          </article>
+
+          <!-- 10 Sertifikat Tambahan (tersembunyi sampai tombol ditekan) -->
+          <article class="cert-card" data-extra="true" hidden>
+            <button type="button" class="cert-trigger" data-cat="Petanque · 2026"
+              data-title="Juara 3 Double Mix Invitasi Petanque 2026" data-org="Dispora DKI Jakarta" data-year="2026"
+              data-img="img/Sertifikat 9.jpg"
+              data-desc="Juara 3 Double Mix pada Invitasi Cabang Olahraga Permainan Petanque 2026 oleh Dispora DKI Jakarta.">
+              <div class="cert-thumb-wrap">
+                <img src="img/Sertifikat 9.jpg" alt="Sertifikat Juara 3 Double Mix Petanque 2026" width="1755"
+                  height="1240" loading="lazy" class="cert-thumb">
+              </div>
+              <div class="cert-info">
+                <span class="cert-cat">Petanque · 2026</span>
+                <h3 class="cert-title">Juara 3 Double Mix</h3>
+                <span class="cert-org">Dispora DKI Jakarta</span>
+              </div>
+            </button>
+          </article>
+
+          <article class="cert-card" data-extra="true" hidden>
+            <button type="button" class="cert-trigger" data-cat="IT Exhibition"
+              data-title="IT Exhibition Techno Fest Vol.1" data-org="Universitas Islam Riau" data-year="2025"
+              data-img="img/sertifikat 5.jpeg"
+              data-desc="Piagam penghargaan atas keikutsertaan dalam Pameran IT Techno Fest Fakultas Teknik UIR Volume 1.">
+              <div class="cert-thumb-wrap">
+                <img src="img/sertifikat 5.jpeg" alt="Sertifikat Techno Fest UIR Vol.1" width="1600" height="1130"
+                  loading="lazy" class="cert-thumb">
+              </div>
+              <div class="cert-info">
+                <span class="cert-cat">Pameran IT · 2025</span>
+                <h3 class="cert-title">Techno Fest UIR Vol.1</h3>
+                <span class="cert-org">Fakultas Teknik UIR</span>
+              </div>
+            </button>
+          </article>
+
+          <article class="cert-card" data-extra="true" hidden>
+            <button type="button" class="cert-trigger" data-cat="Kuliah Umum"
+              data-title="Kuliah Umum Sovereign AI" data-org="Fakultas Teknik UIR" data-year="2026"
+              data-img="img/sertifikat 8.png"
+              data-desc="Sertifikat kehadiran kuliah umum Fakultas Teknik UIR bertajuk Sovereign AI: From Dependency to Autonomy.">
+              <div class="cert-thumb-wrap">
+                <img src="img/sertifikat 8.png" alt="Sertifikat Kuliah Umum Sovereign AI" width="2102" height="1487"
+                  loading="lazy" class="cert-thumb">
+              </div>
+              <div class="cert-info">
+                <span class="cert-cat">Kuliah Umum · 2026</span>
+                <h3 class="cert-title">Kuliah Umum Sovereign AI</h3>
+                <span class="cert-org">Fakultas Teknik UIR</span>
+              </div>
+            </button>
+          </article>
+
+          <article class="cert-card" data-extra="true" hidden>
+            <button type="button" class="cert-trigger" data-cat="Webinar NLP"
+              data-title="Webinar Desain Seri #4 Tahun 2026" data-org="BRIN NLP" data-year="2026"
+              data-img="img/sertifikat 7.jpeg"
+              data-desc="Peserta Webinar Desain Seri #4 Tahun 2026: Language, Data and AI: NLP Innovations to Address Indonesia Challenges.">
+              <div class="cert-thumb-wrap">
+                <img src="img/sertifikat 7.jpeg" alt="Sertifikat Webinar BRIN NLP Seri #4" width="1558" height="1080"
+                  loading="lazy" class="cert-thumb">
+              </div>
+              <div class="cert-info">
+                <span class="cert-cat">Webinar · 2026</span>
+                <h3 class="cert-title">Webinar BRIN NLP Seri #4</h3>
+                <span class="cert-org">BRIN</span>
+              </div>
+            </button>
+          </article>
+
+          <article class="cert-card" data-extra="true" hidden>
+            <button type="button" class="cert-trigger" data-cat="GraphAcademy"
+              data-title="Cypher Fundamentals" data-org="Neo4j GraphAcademy" data-year="2026"
+              data-img="img/sertifikat 13.jpg"
+              data-desc="Sertifikat kelulusan kursus Cypher Fundamentals dari Neo4j GraphAcademy.">
+              <div class="cert-thumb-wrap">
+                <img src="img/sertifikat 13.jpg" alt="Sertifikat Cypher Fundamentals Neo4j" width="1754" height="1240"
+                  loading="lazy" class="cert-thumb">
+              </div>
+              <div class="cert-info">
+                <span class="cert-cat">Database Grafik · 2026</span>
+                <h3 class="cert-title">Cypher Fundamentals</h3>
+                <span class="cert-org">Neo4j GraphAcademy</span>
+              </div>
+            </button>
+          </article>
+
+          <article class="cert-card" data-extra="true" hidden>
+            <button type="button" class="cert-trigger" data-cat="GraphAcademy"
+              data-title="Dasar-Dasar Pemodelan Data Grafik" data-org="Neo4j GraphAcademy" data-year="2026"
+              data-img="img/sertifikat 12.jpg"
+              data-desc="Sertifikat penyelesaian kursus Dasar-Dasar Pemodelan Data Grafik dari Akademi Grafik Neo4j.">
+              <div class="cert-thumb-wrap">
+                <img src="img/sertifikat 12.jpg" alt="Sertifikat Pemodelan Data Grafik Neo4j" width="1754" height="1240"
+                  loading="lazy" class="cert-thumb">
+              </div>
+              <div class="cert-info">
+                <span class="cert-cat">Database Grafik · 2026</span>
+                <h3 class="cert-title">Pemodelan Data Grafik</h3>
+                <span class="cert-org">Akademi Grafik Neo4j</span>
+              </div>
+            </button>
+          </article>
+
+          <article class="cert-card" data-extra="true" hidden>
+            <button type="button" class="cert-trigger" data-cat="GraphAcademy"
+              data-title="Neo4j Fundamentals" data-org="Neo4j GraphAcademy" data-year="2026"
+              data-img="img/sertifikat 11.jpg"
+              data-desc="Sertifikat kelulusan Neo4j Fundamentals dari Neo4j GraphAcademy.">
+              <div class="cert-thumb-wrap">
+                <img src="img/sertifikat 11.jpg" alt="Sertifikat Neo4j Fundamentals" width="1754" height="1240"
+                  loading="lazy" class="cert-thumb">
+              </div>
+              <div class="cert-info">
+                <span class="cert-cat">Database Grafik · 2026</span>
+                <h3 class="cert-title">Neo4j Fundamentals</h3>
+                <span class="cert-org">Neo4j GraphAcademy</span>
+              </div>
+            </button>
+          </article>
+
+          <article class="cert-card" data-extra="true" hidden>
+            <button type="button" class="cert-trigger" data-cat="GraphAcademy"
+              data-title="Dasar-Dasar Impor Data" data-org="Neo4j GraphAcademy" data-year="2026"
+              data-img="img/sertifikat 10.jpg"
+              data-desc="Sertifikat penyelesaian kursus Dasar-Dasar Impor Data dari Akademi Grafik Neo4j.">
+              <div class="cert-thumb-wrap">
+                <img src="img/sertifikat 10.jpg" alt="Sertifikat Dasar-Dasar Impor Data Neo4j" width="1754" height="1240"
+                  loading="lazy" class="cert-thumb">
+              </div>
+              <div class="cert-info">
+                <span class="cert-cat">Database Grafik · 2026</span>
+                <h3 class="cert-title">Dasar-Dasar Impor Data</h3>
+                <span class="cert-org">Akademi Grafik Neo4j</span>
+              </div>
+            </button>
+          </article>
+
+          <article class="cert-card" data-extra="true" hidden>
+            <button type="button" class="cert-trigger" data-cat="Seminar Nasional"
+              data-title="Seminar Nasional Muda Berkarya Di Era Digital" data-org="Himatif Universitas Islam Riau"
+              data-year="2023" data-img="img/sertifikat 3.jpeg"
+              data-desc="Peserta Seminar Nasional Muda Berkarya Di Era Digital yang diselenggarakan oleh Himatif Universitas Islam Riau.">
+              <div class="cert-thumb-wrap">
+                <img src="img/sertifikat 3.jpeg" alt="Sertifikat Seminar Nasional Himatif UIR 2023" width="1508"
+                  height="1104" loading="lazy" class="cert-thumb">
+              </div>
+              <div class="cert-info">
+                <span class="cert-cat">Seminar · 2023</span>
+                <h3 class="cert-title">Muda Berkarya Di Era Digital</h3>
+                <span class="cert-org">Himatif UIR</span>
+              </div>
+            </button>
+          </article>
+
+          <article class="cert-card" data-extra="true" hidden>
+            <button type="button" class="cert-trigger" data-cat="Organisasi"
+              data-title="Piagam Penghargaan Pengurus OSIS" data-org="SMAN 1 Benai" data-year="2022"
+              data-img="img/sertifikat 4.jpeg"
+              data-desc="Piagam penghargaan atas dedikasi sebagai Pengurus OSIS periode SMA di SMAN 1 Benai.">
+              <div class="cert-thumb-wrap">
+                <img src="img/sertifikat 4.jpeg" alt="Piagam Penghargaan Pengurus OSIS SMAN 1 Benai 2022"
+                  width="1526" height="977" loading="lazy" class="cert-thumb">
+              </div>
+              <div class="cert-info">
+                <span class="cert-cat">Organisasi · 2022</span>
+                <h3 class="cert-title">Pengurus OSIS SMAN 1 Benai</h3>
+                <span class="cert-org">SMAN 1 Benai</span>
+              </div>
+            </button>
+          </article>
         </div>
 
+        <div class="certs-actions">
+          <button id="toggle-all-certs" type="button" class="btn btn-white" aria-expanded="false">
+            Lihat semua 16 sertifikat
+          </button>
+        </div>
       </div>
+    </section>
 
-    </div>
-  </section>
+    <!-- 6. Kontak -->
+    <section id="contact" class="section-block">
+      <div class="container">
+        <div class="contact-block">
+          <div>
+            <span class="section-kicker">Kontak</span>
+            <h2 class="section-title scroll-title">Butuh website atau diskusi magang?</h2>
+            <p class="section-lead">
+              Paling cepat langsung lewat WhatsApp, atau kirim detail kebutuhan lewat email dan formulir di sebelah.
+            </p>
 
-  <!-- Footer -->
-  <footer class="py-12 border-t border-white/5 relative">
-    <div class="max-w-7xl mx-auto px-6 sm:px-8">
-      <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="contact-channels">
+              <div class="channel-row">
+                <div>
+                  <span class="channel-label">WhatsApp</span>
+                  <span class="channel-value">0858-3310-7599</span>
+                </div>
+                <a href="https://wa.me/6285833107599" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-orange">
+                  Chat WhatsApp
+                </a>
+              </div>
 
-        <!-- Logo Footer -->
-        <a href="#home" class="flex items-center gap-2.5 group text-decoration-none">
-          <img src="image/profil.jpg" alt="Sahrul Efendi Profile" class="w-9 h-9 rounded-full object-cover border-2 border-blue-600 shadow-md">
-          <span class="text-slate-900 font-black text-xl tracking-tight">SAHRUL <span class="text-blue-600">EFENDI</span></span>
-        </a>
+              <div class="channel-row">
+                <div>
+                  <span class="channel-label">Email</span>
+                  <a href="mailto:sahrulefendi160405@gmail.com" class="channel-value">
+                    sahrulefendi160405@gmail.com
+                  </a>
+                </div>
+                <button id="copy-email-btn" type="button" class="btn btn-white">
+                  Salin Email
+                </button>
+              </div>
+            </div>
 
-        <!-- Icons footer -->
-        <div class="flex gap-4">
-          <a href="https://github.com/sahrulefd" target="_blank"
-            class="w-9 h-9 rounded-lg bg-white/5 border border-white/10 hover:border-accent hover:bg-accent/15 flex items-center justify-center text-gray-400 hover:text-white transition-colors duration-300 shadow-sm"
-            title="GitHub">
-            <i class="fab fa-github"></i>
-          </a>
-          <a href="https://www.linkedin.com/in/sahrul-efendi-3813533bb" target="_blank"
-            class="w-9 h-9 rounded-lg bg-white/5 border border-white/10 hover:border-accent hover:bg-accent/15 flex items-center justify-center text-gray-400 hover:text-white transition-colors duration-300 shadow-sm"
-            title="LinkedIn">
-            <i class="fab fa-linkedin-in"></i>
-          </a>
-          <a href="https://www.instagram.com/sahrulefd_" target="_blank"
-            class="w-9 h-9 rounded-lg bg-white/5 border border-white/10 hover:border-accent hover:bg-accent/15 flex items-center justify-center text-gray-400 hover:text-white transition-colors duration-300 shadow-sm"
-            title="Instagram">
-            <i class="fab fa-instagram"></i>
-          </a>
-          <a href="https://www.tiktok.com/@sahrulefndi16" target="_blank"
-            class="w-9 h-9 rounded-lg bg-white/5 border border-white/10 hover:border-accent hover:bg-accent/15 flex items-center justify-center text-gray-400 hover:text-white transition-colors duration-300 shadow-sm"
-            title="TikTok">
-            <i class="fab fa-tiktok"></i>
-          </a>
-          <a href="https://wa.me/6285833107599" target="_blank"
-            class="w-9 h-9 rounded-lg bg-white/5 border border-white/10 hover:border-accent hover:bg-accent/15 flex items-center justify-center text-gray-400 hover:text-white transition-colors duration-300 shadow-sm"
-            title="WhatsApp">
-            <i class="fab fa-whatsapp"></i>
-          </a>
-        </div>
+            <div class="social-links" aria-label="Media sosial Sahrul Efendi">
+              <a href="https://github.com/sahrulefd" target="_blank" rel="noopener noreferrer"
+                class="social-link">GitHub</a>
+              <a href="https://www.linkedin.com/in/sahrul-efendi-3813533bb" target="_blank" rel="noopener noreferrer"
+                class="social-link">LinkedIn</a>
+              <a href="https://www.instagram.com/sahrulefd_" target="_blank" rel="noopener noreferrer"
+                class="social-link">Instagram</a>
+              <a href="https://www.tiktok.com/@sahrulefndi16" target="_blank" rel="noopener noreferrer"
+                class="social-link">TikTok</a>
+            </div>
+          </div>
 
-        <!-- Copyright -->
-        <div class="text-xs text-gray-500 font-semibold tracking-wide">
-          &copy; <span id="current-year">2026</span> Sahrul Efendi. All rights reserved.
+          <div class="contact-form-card">
+            <h3 class="contact-form-title">Kirim Pesan Langsung</h3>
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="field-group">
+                <label for="form-name" class="field-label">Nama</label>
+                <input id="form-name" name="name" type="text" class="field-input" placeholder="Nama kamu" required>
+              </div>
+
+              <div class="field-group">
+                <label for="form-email" class="field-label">Email</label>
+                <input id="form-email" name="email" type="email" class="field-input" placeholder="email@domain.com"
+                  required>
+              </div>
+
+              <div class="field-group">
+                <label for="form-subject" class="field-label">Keperluan</label>
+                <input id="form-subject" name="subject" type="text" class="field-input"
+                  placeholder="Contoh: Pembuatan website UMKM atau info magang" required>
+              </div>
+
+              <div class="field-group">
+                <label for="form-message" class="field-label">Pesan</label>
+                <textarea id="form-message" name="message" class="field-textarea"
+                  placeholder="Tulis detail singkat pesanmu di sini..." required></textarea>
+              </div>
+
+              <div id="contact-status-box" class="form-status" role="status" aria-live="polite" hidden>
+                <span id="contact-status-text"></span>
+                <div id="contact-fallback-actions" class="form-fallback" hidden>
+                  <a id="contact-fallback-mailto" href="mailto:sahrulefendi160405@gmail.com"
+                    class="btn btn-blue">Buka Aplikasi Email</a>
+                  <a id="contact-fallback-wa" href="https://wa.me/6285833107599" target="_blank"
+                    rel="noopener noreferrer" class="btn btn-orange">Lanjut ke WhatsApp</a>
+                </div>
+              </div>
+
+              <button id="contact-submit-btn" type="submit" class="btn btn-blue">Kirim Pesan</button>
+            </form>
+          </div>
         </div>
       </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note">Sahrul Efendi · Pekanbaru, Riau</p>
+      <a href="#home" class="nav-link">Kembali ke atas</a>
     </div>
   </footer>
 
-  <!-- Toast alert notification -->
-  <div id="toast-alert" class="toast fixed bottom-6 right-6 z-[120] px-5 py-4 rounded-xl flex items-center gap-3">
-    <div id="toast-icon-container" class="w-8 h-8 rounded-lg flex items-center justify-center">
-      <i id="toast-icon" class="text-lg"></i>
-    </div>
-    <div>
-      <h4 id="toast-title" class="text-sm font-bold text-white">Status</h4>
-      <p id="toast-message" class="text-xs text-gray-400 mt-0.5">Notification Message</p>
+  <!-- Modal Pratinjau Sertifikat -->
+  <div id="cert-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-top">
+        <div>
+          <span id="cert-modal-cat" class="cert-cat">Sertifikat</span>
+          <h2 id="cert-modal-title" class="modal-title">Judul Sertifikat</h2>
+          <p id="cert-modal-org" class="modal-org">Penerbit (Tahun)</p>
+        </div>
+        <button id="cert-modal-close" type="button" class="modal-close">Tutup</button>
+      </div>
+
+      <div class="modal-img-wrap">
+        <img id="cert-modal-img" src="" alt="Preview sertifikat" class="modal-img">
+      </div>
+
+      <p id="cert-modal-desc" class="modal-desc"></p>
     </div>
   </div>
 
-  <!-- Float back to top button -->
-  <button id="back-to-top"
-    class="fixed bottom-6 left-6 z-[90] w-12 h-12 rounded-xl bg-primary/20 border border-primary/40 backdrop-blur text-white hover:bg-primary flex items-center justify-center transition-all duration-300 shadow-2xl opacity-0 translate-y-10 pointer-events-none">
-    <i class="fas fa-arrow-up"></i>
-  </button>
-
-  <!-- Client-side Translations Dictionary & Global Interactivity Logic -->
-  <script>
-    // Language Switcher Dictionary
-    const translations = {
-      id: {
-        "nav-home": "Home",
-        "nav-about": "Tentang",
-        "nav-projects": "Proyek",
-        "nav-skills": "Keahlian",
-        "nav-certificates": "Sertifikat",
-        "nav-github": "GitHub",
-        "nav-contact": "Kontak",
-        "hero-greet-badge": "Halo 👋",
-        "hero-desc": "Mahasiswa Teknik Informatika UIR yang fokus pada web development, UI modern, dan pengembangan sistem informasi.",
-        "hero-btn-projects": "Lihat Project",
-        "hero-btn-cv": "Download CV",
-        "about-title": "Tentang Saya",
-        "about-desc": "Saya mahasiswa S1 Teknik Informatika Universitas Islam Riau yang aktif mengembangkan website, sistem informasi, dan UI modern dengan pendekatan kreatif.",
-        "about-stat-projects": "Project",
-        "about-stat-certs": "Sertifikat",
-        "about-stat-learning": "Tahun Belajar",
-        "about-stat-github": "Akun GitHub",
-        "about-education": "Pendidikan",
-        "about-focus-badge": "Fokus Saat Ini",
-        "about-focus-text": "Fullstack Web & UI/UX Engineering",
-        "projects-scroll-hint": "Scroll Horizontal Showcase",
-        "projects-title": "Featured Projects",
-        "projects-subtitle": "Beberapa proyek terbaik yang telah saya selesaikan.",
-        "projects-more-title": "Proyek Lainnya",
-        "skills-title": "Keahlian",
-        "skills-subtitle": "Kombinasi keahlian di bidang pengembangan web dan jaringan.",
-        "certs-title": "Sertifikat",
-        "certs-subtitle": "Penghargaan dan sertifikasi keahlian.",
-        "github-title": "Aktivitas GitHub",
-        "github-subtitle": "Statistik kontribusi dan repositori aktif saya.",
-        "contact-title": "Hubungi Saya",
-        "contact-subtitle": "Mari diskusikan proyek Anda berikutnya.",
-        "contact-info": "Informasi Kontak",
-        "contact-send": "Kirim Pesan",
-        "contact-label-name": "Nama Anda",
-        "contact-label-email": "Email Anda",
-        "contact-label-subject": "Subjek",
-        "contact-label-message": "Pesan Anda",
-        "contact-button": "Kirim Pesan"
-      },
-      en: {
-        "nav-home": "Home",
-        "nav-about": "About",
-        "nav-projects": "Projects",
-        "nav-skills": "Skills",
-        "nav-certificates": "Certificates",
-        "nav-github": "GitHub",
-        "nav-contact": "Contact",
-        "hero-greet-badge": "Hello 👋",
-        "hero-desc": "Informatics Engineering student at UIR focusing on web development, modern UI, and information system development.",
-        "hero-btn-projects": "View Projects",
-        "hero-btn-cv": "Download CV",
-        "about-title": "About Me",
-        "about-desc": "I am an Informatics Engineering student at Universitas Islam Riau who actively develops websites, information systems, and modern UI designs with a creative touch.",
-        "about-stat-projects": "Projects",
-        "about-stat-certs": "Certificates",
-        "about-stat-learning": "Years Learning",
-        "about-stat-github": "GitHub Profile",
-        "about-education": "Education",
-        "about-focus-badge": "Current Focus",
-        "about-focus-text": "Fullstack Web & UI/UX Engineering",
-        "projects-scroll-hint": "Horizontal Scroll Showcase",
-        "projects-title": "Featured Projects",
-        "projects-subtitle": "Some of the best projects I have built.",
-        "projects-more-title": "More Projects",
-        "skills-title": "Skills",
-        "skills-subtitle": "Technical skills spanning web development and networking solutions.",
-        "certs-title": "Certificates",
-        "certs-subtitle": "Achievements and skill certifications.",
-        "github-title": "GitHub Activity",
-        "github-subtitle": "My contribution stats and active repositories.",
-        "contact-title": "Contact Me",
-        "contact-subtitle": "Let's discuss your next project.",
-        "contact-info": "Contact Info",
-        "contact-send": "Send Message",
-        "contact-label-name": "Your Name",
-        "contact-label-email": "Your Email",
-        "contact-label-subject": "Subject",
-        "contact-label-message": "Your Message",
-        "contact-button": "Send Message"
-      }
-    };
-
-    // Certificate Translations for details
-    const certDescriptions = {
-      1: {
-        id: "Saya mendapatkan sertifikat ini setelah berpartisipasi dalam kegiatan POMNAS XIX JATENG tahun 2025 bidang olahraga Petanque.",
-        en: "I received this certificate after participating in the National Student Sports Week (POMNAS) XIX in Central Java 2025 for Petanque."
-      },
-      2: {
-        id: "2nd Runner Up dalam kompetisi internasional petanque mahasiswa dan ganda terbuka FKIP USK 2025.",
-        en: "2nd Runner Up at the Invitational Petanque International Competition for Student and Double Open FKIP USK 2025."
-      },
-      3: {
-        id: "Mengikuti Seminar Nasional Muda Berkarya Di Era Digital diselenggarakan oleh Himatif Universitas Islam Riau.",
-        en: "Participated in the National Seminar 'Muda Berkarya Di Era Digital' held by Himatif Universitas Islam Riau."
-      },
-      4: {
-        id: "Piagam Penghargaan sebagai kenang-kenangan dan apresiasi atas dedikasi sebagai Pengurus OSIS periode SMA.",
-        en: "Certificate of Appreciation for dedication as a High School Student Council Member."
-      },
-      5: {
-        id: "Piagam penghargaan atas keikutsertaan dalam Pameran IT Techno Fest Universitas Islam Riau Volume 1.",
-        en: "Award certificate for participation in the IT Exhibition Techno Fest Universitas Islam Riau Volume 1."
-      },
-      6: {
-        id: "Juara 1 Petanque pada Invitasi Cabang Olahraga Permainan diselenggarakan oleh Dinas Pemuda dan Olahraga Provinsi DKI Jakarta.",
-        en: "1st Place in Petanque at the Sports Games Invitational organized by the Jakarta Youth and Sports Office (Dispora DKI)."
-      },
-      7: {
-        id: "Sebagai peserta Webinar Desain Seri #4 Tahun 2026: Language, Data and AI: NLP Innovations to Address Indonesia Challenges.",
-        en: "As participant of the Design Webinar Series #4 in 2026: Language, Data and AI: NLP Innovations to Address Indonesia Challenges."
-      },
-      8: {
-        id: "Sertifikat kehadiran kuliah umum Fakultas Teknik UIR bertajuk 'Sovereign AI: From Dependency to Autonomy'.",
-        en: "Attendance certificate for the UIR Faculty of Engineering public lecture titled 'Sovereign AI: From Dependency to Autonomy'."
-      },
-      9: {
-        id: "Juara 3 Double Mix pada Invitasi Cabang Olahraga Permainan Petanque 2026 yang diselenggarakan oleh Dinas Pemuda dan Olahraga Provinsi DKI Jakarta.",
-        en: "3rd Place in Double Mix at the 2026 Sports Games Invitational (Petanque) organized by the Jakarta Youth and Sports Office (Dispora DKI)."
-      },
-      10: {
-        id: "Sertifikat penyelesaian kursus Dasar-Dasar Impor Data dari Akademi Grafik Neo4j.",
-        en: "Certificate of Completion for Data Import Basics course from Neo4j GraphAcademy."
-      },
-      11: {
-        id: "Sertifikat kelulusan Neo4j Fundamentals dari Neo4j GraphAcademy.",
-        en: "Certificate of Completion for Neo4j Fundamentals course from Neo4j GraphAcademy."
-      },
-      12: {
-        id: "Sertifikat penyelesaian kursus Dasar-Dasar Pemodelan Data Grafik dari Akademi Grafik Neo4j.",
-        en: "Certificate of Completion for Graph Data Modeling Basics course from Neo4j GraphAcademy."
-      },
-      13: {
-        id: "Sertifikat kelulusan Cypher Fundamentals dari Neo4j GraphAcademy.",
-        en: "Certificate of Completion for Cypher Fundamentals course from Neo4j GraphAcademy."
-      },
-      14: {
-        id: "Sertifikat peserta pelatihan Webinar Pemanfaatan Artificial Intelligence (AI) untuk Akademik dan Penelitian yang diselenggarakan oleh Perpustakaan H. Soeman H.S Universitas Islam Riau pada 29 September 2026 (No: 233510312 /AI/5-PSTK/2026).",
-        en: "Participant certificate for the training webinar 'Utilization of Artificial Intelligence (AI) for Academics and Research' organized by H. Soeman H.S Library, Universitas Islam Riau on September 29, 2026 (No: 233510312 /AI/5-PSTK/2026)."
-      },
-      15: {
-        id: "Sertifikat kelulusan CCNA: Introduction to Networks dari program Cisco Networking Academy yang diselenggarakan oleh Universitas Islam Riau (Instruktur: Apri Siswanto, selesai pada 27 Juli 2025).",
-        en: "Certificate of completion for CCNA: Introduction to Networks offered by Universitas Islam Riau through the Cisco Networking Academy program (Instructor: Apri Siswanto, completed on July 27, 2025)."
-      },
-      16: {
-        id: "Sertifikat kelulusan kursus Getting Started with Cisco Packet Tracer dari program Cisco Networking Academy (selesai pada 12 Desember 2026, Cert ID: 2c7b747f-9db6-458e-8142-a377ed8ee08c).",
-        en: "Certificate of completion for Getting Started with Cisco Packet Tracer through the Cisco Networking Academy program (completed on December 12, 2026, Cert ID: 2c7b747f-9db6-458e-8142-a377ed8ee08c)."
-      }
-    };
-
-    let currentLang = 'en';
-
-    function setLanguage(lang) {
-      currentLang = lang;
-      const dict = translations[lang];
-      document.querySelectorAll('[data-translate]').forEach(el => {
-        const key = el.getAttribute('data-translate');
-        if (dict[key]) {
-          el.textContent = dict[key];
-        }
-      });
-      document.querySelector('.lang-text').textContent = lang === 'en' ? 'ID' : 'EN';
-    }
-
-    document.getElementById('lang-toggle').addEventListener('click', function () {
-      setLanguage(currentLang === 'id' ? 'en' : 'id');
-    });
-
-    // Mobile menu toggler
-    const mobileMenuButton = document.getElementById("mobile-menu-button");
-    const mobileMenu = document.getElementById("mobile-menu");
-    if (mobileMenuButton) {
-      mobileMenuButton.addEventListener("click", () => {
-        mobileMenu.classList.toggle("hidden");
-      });
-    }
-
-    // Smooth navigation jumps
-    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-      anchor.addEventListener("click", function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute("href"));
-        if (target) {
-          target.scrollIntoView({ behavior: "smooth" });
-          if (mobileMenu && !mobileMenu.classList.contains("hidden")) {
-            mobileMenu.classList.add("hidden");
-          }
-        }
-      });
-    });
-
-    // Current Year Update
-    document.getElementById("current-year").textContent = new Date().getFullYear();
-
-    // Scroll Sticky Navbar and Back to Top
-    window.addEventListener('scroll', () => {
-      const header = document.querySelector('header');
-      const backToTop = document.getElementById('back-to-top');
-
-      if (window.scrollY > 50) {
-        header.classList.add('bg-darkbg/80', 'backdrop-blur-md', 'border-white/10', 'py-3');
-        header.classList.remove('bg-transparent', 'bg-opacity-0', 'py-4');
-      } else {
-        header.classList.remove('bg-darkbg/80', 'backdrop-blur-md', 'border-white/10', 'py-3');
-        header.classList.add('bg-transparent', 'bg-opacity-0', 'py-4');
-      }
-
-      if (window.scrollY > 500) {
-        backToTop.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
-        backToTop.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
-      } else {
-        backToTop.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
-        backToTop.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
-      }
-    });
-
-    // Back to top click action
-    document.getElementById('back-to-top').addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    // Scroll Reveal Triggers
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('active');
-        }
-      });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-    // Looping Typewriter for Hero Roles
-    const roleEl = document.getElementById('hero-role-typewriter');
-    const roles = ["Web Developer", "Frontend Developer", "UI/UX Enthusiast"];
-    let wordIdx = 0;
-    let charIdx = 0;
-    let isDeleting = false;
-    function typeRoles() {
-      if (!roleEl) return;
-      const currentRole = roles[wordIdx];
-      if (isDeleting) {
-        roleEl.textContent = currentRole.substring(0, charIdx - 1);
-        charIdx--;
-      } else {
-        roleEl.textContent = currentRole.substring(0, charIdx + 1);
-        charIdx++;
-      }
-
-      let speed = isDeleting ? 30 : 80;
-
-      if (!isDeleting && charIdx === currentRole.length) {
-        speed = 2000; // Pause at end of word
-        isDeleting = true;
-      } else if (isDeleting && charIdx === 0) {
-        isDeleting = false;
-        wordIdx = (wordIdx + 1) % roles.length;
-        speed = 400; // Pause before typing next word
-      }
-      setTimeout(typeRoles, speed);
-    }
-
-    // Interactive mouse follow glow card variables update
-    document.addEventListener('mousemove', (e) => {
-      const cards = document.querySelectorAll('.glow-card');
-      cards.forEach(card => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty('--mouse-x', `${x}px`);
-        card.style.setProperty('--mouse-y', `${y}px`);
-      });
-    });
-
-    // Certificate Gallery filtering
-    const certFilterButtons = document.querySelectorAll('.cert-filter-btn');
-    const certCards = document.querySelectorAll('.cert-card');
-
-    certFilterButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        certFilterButtons.forEach(b => b.classList.remove('bg-primary', 'text-white', 'active-filter'));
-        btn.classList.add('bg-primary', 'text-white', 'active-filter');
-        const filterValue = btn.getAttribute('data-filter');
-
-        certCards.forEach(card => {
-          const cardYear = card.getAttribute('data-year');
-          if (filterValue === 'all' || cardYear === filterValue) {
-            card.classList.remove('hidden');
-          } else {
-            card.classList.add('hidden');
-          }
-        });
-      });
-    });
-
-    // Initialize active filters
-    document.querySelector('[data-filter="all"]').click();
-
-    // Certificate modal triggers
-    const certModal = document.getElementById('certificateModal');
-    function openCertModal(id, title, org, year, image) {
-      document.getElementById('modalCertTitle').textContent = title;
-      document.getElementById('modalCertOrg').textContent = org + " (" + year + ")";
-      document.getElementById('modalCertImage').src = image;
-      document.getElementById('modalCertDesc').textContent = certDescriptions[id] ? certDescriptions[id][currentLang] : '';
-
-      certModal.classList.remove('hidden');
-      document.body.classList.add('overflow-hidden');
-    }
-
-    function closeCertModal() {
-      certModal.classList.add('hidden');
-      document.body.classList.remove('overflow-hidden');
-    }
-
-    // Click outside modal to close
-    certModal.addEventListener('click', (e) => {
-      if (e.target === certModal) {
-        closeCertModal();
-      }
-    });
-
-    // Toast alert utility function
-    const toast = document.getElementById('toast-alert');
-    function showToast(title, msg, type = 'success') {
-      const icon = document.getElementById('toast-icon');
-      const iconContainer = document.getElementById('toast-icon-container');
-
-      document.getElementById('toast-title').textContent = title;
-      document.getElementById('toast-message').textContent = msg;
-
-      if (type === 'success') {
-        icon.className = 'fas fa-check-circle text-emerald-400';
-        iconContainer.className = 'w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center';
-        toast.className = 'toast show fixed bottom-6 right-6 z-[120] px-5 py-4 rounded-xl flex items-center gap-3 border border-emerald-500/20 bg-darkbg/95 backdrop-blur-xl';
-      } else {
-        icon.className = 'fas fa-exclamation-circle text-rose-400';
-        iconContainer.className = 'w-8 h-8 rounded-lg bg-rose-500/10 flex items-center justify-center';
-        toast.className = 'toast show fixed bottom-6 right-6 z-[120] px-5 py-4 rounded-xl flex items-center gap-3 border border-rose-500/20 bg-darkbg/95 backdrop-blur-xl';
-      }
-
-      setTimeout(() => {
-        toast.classList.remove('show');
-      }, 5000);
-    }
-
-    // Contact Form AJAX submit + graceful Mailto/WhatsApp fallback (prevents FormSubmit 521 redirect)
-    const contactForm = document.getElementById('contact-form');
-    const contactSubmitBtn = document.getElementById('contact-submit-btn');
-    const contactStatusBox = document.getElementById('contact-status-box');
-    const contactStatusText = document.getElementById('contact-status-text');
-    const contactFallbackActions = document.getElementById('contact-fallback-actions');
-    const contactFallbackMailto = document.getElementById('contact-fallback-mailto');
-    const contactFallbackWa = document.getElementById('contact-fallback-wa');
-
-    if (contactForm) {
-      contactForm.addEventListener('submit', async function (e) {
-        e.preventDefault();
-
-        const nameVal = document.getElementById('form-name').value.trim();
-        const emailVal = document.getElementById('form-email').value.trim();
-        const subjectVal = document.getElementById('form-subject').value.trim();
-        const messageVal = document.getElementById('form-message').value.trim();
-
-        if (contactFallbackActions) {
-          contactFallbackActions.classList.add('hidden');
-          contactFallbackActions.classList.remove('flex');
-        }
-
-        if (!nameVal || !emailVal || !subjectVal || !messageVal) {
-          showToast("Validasi Form", "Nama, email, subjek, dan pesan wajib diisi.", "error");
-          if (contactStatusBox && contactStatusText) {
-            contactStatusBox.className = 'rounded-xl p-4 text-sm border bg-rose-50 border-rose-200';
-            contactStatusText.style.color = '#991b1b';
-            contactStatusText.textContent = 'Mohon lengkapi semua kolom sebelum mengirim pesan.';
-          }
-          return;
-        }
-
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
-          showToast("Email Tidak Valid", "Masukkan format alamat email yang benar.", "error");
-          if (contactStatusBox && contactStatusText) {
-            contactStatusBox.className = 'rounded-xl p-4 text-sm border bg-rose-50 border-rose-200';
-            contactStatusText.style.color = '#991b1b';
-            contactStatusText.textContent = 'Format email tidak valid (contoh: nama@domain.com).';
-          }
-          return;
-        }
-
-        // Pre-fill fallback links with user's message
-        const mailBody = `Nama: ${nameVal}\nEmail: ${emailVal}\n\nPesan:\n${messageVal}`;
-        if (contactFallbackMailto) {
-          contactFallbackMailto.href = `mailto:sahrulefendi160405@gmail.com?subject=${encodeURIComponent(subjectVal)}&body=${encodeURIComponent(mailBody)}`;
-        }
-        if (contactFallbackWa) {
-          const waMsg = `Halo Sahrul, saya ${nameVal} (${emailVal}).\nSubjek: ${subjectVal}\n\n${messageVal}`;
-          contactFallbackWa.href = `https://wa.me/6285833107599?text=${encodeURIComponent(waMsg)}`;
-        }
-
-        const originalBtnHTML = contactSubmitBtn ? contactSubmitBtn.innerHTML : '';
-        if (contactSubmitBtn) {
-          contactSubmitBtn.disabled = true;
-          contactSubmitBtn.innerHTML = '<i class="fas fa-spinner fa-spin text-xs"></i> <span style="color:#ffffff;">Mengirim...</span>';
-        }
-        if (contactStatusBox && contactStatusText) {
-          contactStatusBox.className = 'rounded-xl p-4 text-sm border bg-blue-50 border-blue-200';
-          contactStatusText.style.color = '#1e3a8a';
-          contactStatusText.textContent = 'Sedang mengirim pesan Anda...';
-        }
-
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 6500);
-
-        try {
-          const response = await fetch('https://formsubmit.co/ajax/sahrulefendi160405@gmail.com', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json'
-            },
-            body: JSON.stringify({
-              name: nameVal,
-              email: emailVal,
-              subject: subjectVal,
-              message: messageVal,
-              _subject: `[Portfolio] ${subjectVal}`,
-              _captcha: 'false'
-            }),
-            signal: controller.signal
-          });
-
-          clearTimeout(timeoutId);
-
-          if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
-          }
-
-          const result = await response.json();
-          if (result && (result.success === 'true' || result.success === true)) {
-            showToast("Pesan Terkirim", "Terima kasih, pesan Anda berhasil dikirim!", "success");
-            if (contactStatusBox && contactStatusText) {
-              contactStatusBox.className = 'rounded-xl p-4 text-sm border bg-emerald-50 border-emerald-200';
-              contactStatusText.style.color = '#065f46';
-              contactStatusText.textContent = 'Pesan berhasil dikirim ke sahrulefendi160405@gmail.com. Terima kasih!';
-            }
-            contactForm.reset();
-          } else {
-            throw new Error('FormSubmit response did not confirm success');
-          }
-        } catch (err) {
-          clearTimeout(timeoutId);
-          showToast("Server Relay Sedang Gangguan", "Gunakan tombol Email atau WhatsApp di bawah form.", "error");
-          if (contactStatusBox && contactStatusText) {
-            contactStatusBox.className = 'rounded-xl p-4 text-sm border bg-amber-50 border-amber-200';
-            contactStatusText.style.color = '#92400e';
-            contactStatusText.textContent = 'Server FormSubmit sedang mengalami gangguan (Error 521 / timeout). Anda tetap dapat mengirim pesan yang sudah diketik lewat tombol di bawah ini:';
-          }
-          if (contactFallbackActions) {
-            contactFallbackActions.classList.remove('hidden');
-            contactFallbackActions.classList.add('flex');
-          }
-        } finally {
-          if (contactSubmitBtn) {
-            contactSubmitBtn.disabled = false;
-            contactSubmitBtn.innerHTML = originalBtnHTML;
-          }
-        }
-      });
-    }
-
-    // GitHub Integration Module (Rest API fetcher)
-    async function loadGitHubProfile() {
-      const username = 'sahrulefd';
-      try {
-        const profileRes = await fetch(`https://api.github.com/users/${username}`);
-        if (!profileRes.ok) throw new Error("API rate-limit or error fetching profile");
-
-        const data = await profileRes.json();
-
-        // Update elements
-        document.getElementById('github-avatar').src = data.avatar_url;
-        document.getElementById('github-name').textContent = data.name || 'Sahrul Efendi';
-        document.getElementById('github-login').textContent = `@${data.login}`;
-        document.getElementById('github-repos-count').textContent = data.public_repos;
-        document.getElementById('github-followers').textContent = data.followers;
-        document.getElementById('github-following').textContent = data.following;
-        document.getElementById('github-location').textContent = data.location || 'Indonesia';
-
-        // Keep GitHub Account Stat at 1
-        document.getElementById('github-total-repos').textContent = "1";
-
-      } catch (err) {
-        console.warn("Using fallback GitHub profile statistics: ", err);
-        // Set basic fallbacks in case API fails
-        document.getElementById('github-repos-count').textContent = "8";
-        document.getElementById('github-followers').textContent = "1";
-        document.getElementById('github-following').textContent = "0";
-        document.getElementById('github-total-repos').textContent = "1";
-      }
-
-      try {
-        const reposRes = await fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=6`);
-        if (!reposRes.ok) throw new Error("API error fetching repos");
-
-        const repos = await reposRes.json();
-        const listContainer = document.getElementById('github-repos-list');
-        listContainer.innerHTML = ''; // Clear loading skeleton
-
-        repos.forEach(repo => {
-          const item = document.createElement('a');
-          item.href = repo.html_url;
-          item.target = '_blank';
-          item.className = 'p-4 rounded-xl bg-white/[0.02] border border-white/5 hover:border-accent hover:bg-white/[0.04] transition-all duration-300 group flex flex-col justify-between';
-          item.innerHTML = `
-            <div>
-              <div class="flex items-center justify-between">
-                <h5 class="text-sm font-bold text-white truncate max-w-[200px] group-hover:text-accent duration-300">${repo.name}</h5>
-                <span class="text-[9px] px-1.5 py-0.5 rounded bg-white/5 text-gray-500 font-bold uppercase">${repo.language || 'Code'}</span>
-              </div>
-              <p class="text-xs text-gray-500 mt-2 truncate">${repo.description || 'No description available'}</p>
-            </div>
-            <div class="flex items-center gap-4 mt-4 text-[10px] text-gray-500 font-semibold">
-              <span class="flex items-center gap-1"><i class="far fa-star"></i> ${repo.stargazers_count}</span>
-              <span class="flex items-center gap-1"><i class="fas fa-code-branch"></i> ${repo.forks_count}</span>
-            </div>
-          `;
-          listContainer.appendChild(item);
-        });
-
-      } catch (err) {
-        console.warn("Using fallback active repo elements: ", err);
-        const listContainer = document.getElementById('github-repos-list');
-        listContainer.innerHTML = `
-          <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-            <h5 class="text-sm font-bold text-white">AplikasiPanduanAkademikMahasiswa</h5>
-            <p class="text-xs text-gray-500 mt-1">Aplikasi Android berbasis React Native untuk panduan akademik mahasiswa.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-            <h5 class="text-sm font-bold text-white">portfolio-sahrul</h5>
-            <p class="text-xs text-gray-500 mt-1">Source code of this clean developer showcase portfolio site.</p>
-          </div>
-        `;
-      }
-    }
-
-    // Build simulated pixel contributions calendar
-    function generateContributionsCalendar() {
-      const container = document.getElementById('contribution-graph-grid');
-      container.innerHTML = '';
-
-      // We will generate 52 columns of contributions. Each column will have 7 squares representing the 7 days of the week.
-      const levelsClass = ['level-0', 'level-1', 'level-2', 'level-3', 'level-4'];
-
-      for (let col = 0; col < 52; col++) {
-        const columnDiv = document.createElement('div');
-        columnDiv.className = 'flex flex-col gap-[3px]';
-
-        for (let row = 0; row < 7; row++) {
-          const dayDiv = document.createElement('div');
-
-          // Generate a distribution that favors lower levels, replicating natural git profiles
-          const rand = Math.random();
-          let level = 0;
-          if (rand > 0.85) level = 4;
-          else if (rand > 0.70) level = 3;
-          else if (rand > 0.50) level = 2;
-          else if (rand > 0.25) level = 1;
-
-          // Recreate active contribution weeks (e.g. mock a busy coding period)
-          if ((col > 10 && col < 20) || (col > 35 && col < 45)) {
-            level = Math.min(level + 1, 4);
-          }
-
-          dayDiv.className = `contribution-day ${levelsClass[level]}`;
-          columnDiv.appendChild(dayDiv);
-        }
-        container.appendChild(columnDiv);
-      }
-    }
-
-    // Trigger loads on window ready
-    window.addEventListener('DOMContentLoaded', () => {
-      setTimeout(typeRoles, 2500);
-      setLanguage('id'); // Default to Indonesian
-      loadGitHubProfile();
-      generateContributionsCalendar();
-    });
-  </script>
-  
-
-
-  <!-- Scroll Choreography (Parallax, Pinned Sections & Horizontal Scroll) -->
-  <script src="scripts/scroll-effects.js"></script>
-
-  <!-- ES6 Module for Premium Hero Canvas -->
-  <script type="module" src="hero.js"></script>
+  <script src="scripts/portfolio.js" defer></script>
 </body>
 
 </html>
