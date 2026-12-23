@@ -59,7 +59,7 @@
     });
   }
 
-  // Show all 16 certificates or keep 6 curated picks
+  // Show all 17 certificates or keep 6 curated picks
   const toggleCertsBtn = document.getElementById('toggle-all-certs');
   const extraCerts = document.querySelectorAll('.cert-card[data-extra="true"]');
   if (toggleCertsBtn && extraCerts.length > 0) {
@@ -72,7 +72,7 @@
       toggleCertsBtn.setAttribute('aria-expanded', String(expanded));
       toggleCertsBtn.textContent = expanded
         ? 'Tampilkan 6 pilihan saja'
-        : 'Lihat semua 16 sertifikat';
+        : 'Lihat semua 17 sertifikat';
     });
   }
 
